@@ -1,0 +1,113 @@
+/* Design tokens. Components only use these variables, so themes stay consistent. */
+:root {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --surface-hover: #eef0f8;
+  --border: #dde1ea;
+  --border-strong: #c3c9d6;
+  --text: #1b2130;
+  --text-muted: #5b6477;
+  --text-subtle: #7a8395;
+  --primary: #3b4bdb;
+  --primary-hover: #2f3dc0;
+  --primary-soft: #e8ebfd;
+  --primary-text: #ffffff;
+  --focus: #6a78f0;
+
+  --success: #18794e;
+  --success-soft: #e3f5ec;
+  --warning: #9a5b00;
+  --warning-soft: #fdf1dc;
+  --danger: #c22f2f;
+  --danger-soft: #fde8e8;
+  --info: #1e63b8;
+  --info-soft: #e3effc;
+  --neutral-soft: #eceef3;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.18);
+  --sidebar-width: 248px;
+  --topbar-height: 56px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b;
+    --surface: #181c25;
+    --surface-2: #1f2430;
+    --surface-hover: #242a38;
+    --border: #2b3242;
+    --border-strong: #3a4357;
+    --text: #e7eaf1;
+    --text-muted: #a3abbd;
+    --text-subtle: #848da1;
+    --primary: #7c88f5;
+    --primary-hover: #919cf8;
+    --primary-soft: #252b52;
+    --primary-text: #0e1120;
+    --focus: #9aa4fa;
+    --success: #4cc38a;
+    --success-soft: #16301f;
+    --warning: #f0b45a;
+    --warning-soft: #33280f;
+    --danger: #f07171;
+    --danger-soft: #3a1b1b;
+    --info: #6aa8f2;
+    --info-soft: #172a42;
+    --neutral-soft: #262c39;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #11141b;
+  --surface: #181c25;
+  --surface-2: #1f2430;
+  --surface-hover: #242a38;
+  --border: #2b3242;
+  --border-strong: #3a4357;
+  --text: #e7eaf1;
+  --text-muted: #a3abbd;
+  --text-subtle: #848da1;
+  --primary: #7c88f5;
+  --primary-hover: #919cf8;
+  --primary-soft: #252b52;
+  --primary-text: #0e1120;
+  --focus: #9aa4fa;
+  --success: #4cc38a;
+  --success-soft: #16301f;
+  --warning: #f0b45a;
+  --warning-soft: #33280f;
+  --danger: #f07171;
+  --danger-soft: #3a1b1b;
+  --info: #6aa8f2;
+  --info-soft: #172a42;
+  --neutral-soft: #262c39;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+}

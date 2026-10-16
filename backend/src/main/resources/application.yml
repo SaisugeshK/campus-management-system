@@ -1,0 +1,168 @@
+spring:
+  application:
+    name: college-management
+  profiles:
+    default: demo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/campus_dev}
+    username: ${DB_USERNAME:campus_app}
+    password: ${DB_PASSWORD:campus_app_dev}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+    whitelabel:
+      enabled: false
+  servlet:
+    session:
+      timeout: ${SESSION_TIMEOUT:30m}
+      cookie:
+        name: CMS_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+  compression:
+    enabled: true
+
+management:
+  health:
+    mail:
+      enabled: ${MAIL_HEALTH_ENABLED:false}
+  endpoints:
+    web:
+      base-path: /management
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /api/v1/docs
+  paths-to-match: /api/v1/**
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p [%X{correlationId:-}] %logger{36} - %m%n"
+
+app:
+  environment: ${APP_ENV:demo}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  timezone: ${APP_TIMEZONE:Asia/Kolkata}
+  currency: ${APP_CURRENCY:INR}
+  storage:
+    root: ${APP_STORAGE_ROOT:./data/uploads}
+    max-file-bytes: 10485760
+    allowed-extensions: pdf,png,jpg,jpeg,docx,xlsx,csv,txt
+  mail:
+    provider: ${APP_MAIL_PROVIDER:capture}
+    from: ${APP_MAIL_FROM:no-reply@college.local}
+  payments:
+    provider: ${APP_PAYMENT_PROVIDER:mock}
+    webhook-secret: ${APP_PAYMENT_WEBHOOK_SECRET:demo-webhook-secret}
+  security:
+    login-max-failures: 5
+    login-window-minutes: 15
+    reset-token-minutes: 30
+    invitation-days: 7
+  demo:
+    seed: ${APP_DEMO_SEED:false}
+    password: ${APP_DEMO_PASSWORD:Demo@12345}
+  outbox:
+    poll-ms: 5000
+    max-attempts: 6
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+app:
+  demo:
+    seed: ${APP_DEMO_SEED:true}
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/campus_test}
+    username: ${TEST_DB_USERNAME:campus_app}
+    password: ${TEST_DB_PASSWORD:campus_app_dev}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    clean-disabled: false
+app:
+  environment: test
+  storage:
+    root: ./target/test-uploads
+  demo:
+    seed: false
+  outbox:
+    poll-ms: 600000
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+management:
+  health:
+    mail:
+      enabled: true
+app:
+  environment: prod
+  mail:
+    provider: ${APP_MAIL_PROVIDER:smtp}
+  payments:
+    provider: ${APP_PAYMENT_PROVIDER:disabled}
+    webhook-secret: ${APP_PAYMENT_WEBHOOK_SECRET}
+  demo:
+    seed: false

@@ -1,0 +1,32 @@
+package com.college.organization;
+
+import com.college.shared.domain.BaseEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.UUID;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "campuses")
+public class Campus extends BaseEntity {
+
+    @Column(name = "college_id")
+    private UUID collegeId;
+
+    @Column(name = "code")
+    private String code;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "address")
+    private String address;
+
+    @Column(name = "active")
+    private boolean active = true;
+}
