@@ -387,6 +387,8 @@ are in `docs/WORK_SPLIT.md`; coding conventions every assistant must follow are 
 | B — Operations & finance | Phase 3: fees, payment sandbox, scholarships. Phase 4: transport, library, resource bookings, activities. Phase 5: hostel, payroll, procurement and assets, student services, visitors and gate passes, alumni. |
 | Both | Phase 6: acceptance, imports and rollover, reports, security and performance hardening, runbooks. Phase 7 follows web acceptance. |
 
+Update: the owner had Phase 3 built in full (both tracks) before the split took effect, so Track B begins with Phase 4.
+
 Each module is built on a `feature/<module>` branch from `develop`, merged to `develop` by pull request with full test
 evidence, and `develop` is merged to `main` at each phase milestone. Phase acceptance criteria in section 14 and the
 definition of done in section 15 apply to both tracks unchanged.

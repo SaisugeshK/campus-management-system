@@ -26,3 +26,12 @@ or **Approval templates** — unless noted. Resolve each before its workflow goe
 | Passwords | At least 10 characters with letters and digits; 5 failures in 15 minutes lock sign-in for that window | `app.security.*` |
 | Sessions | 30 minutes idle; password change or suspension ends existing sessions | `SESSION_TIMEOUT` |
 | Payroll, privacy, retention | Not production-ready until verified for the institution's jurisdiction | Owner decision |
+| Curriculum | Proposals: HOD review, then principal approval. Approved versions never change; a batch keeps the version it was mapped to | CURRICULUM template |
+| Registration | Cores are included automatically; one subject per elective group; credit limits per window; the adviser (or HOD) approves | Registration windows |
+| Exam eligibility | Attendance below the exam's minimum (default: the attendance policy, 75%) makes a student not eligible for that paper; no recorded classes counts as eligible; overrides need a reason | Exam settings |
+| Hall tickets and fees | Overdue fees show a warning on the hall ticket; set `exams.hall_ticket_requires_no_dues` to withhold tickets instead | Policy settings |
+| Grading | Ten-point scale v1: O ≥ 90, A+ ≥ 80, A ≥ 70, B+ ≥ 60, B ≥ 50, C ≥ 40, F below; pass 40%; percentages rounded half-up to 2 decimals; internal exams do not earn credits | Grade rules (add new versions; never edit) |
+| Moderation and corrections | The person who submitted marks cannot moderate them. After publication, corrections need exam officer and principal approval (MARK_REVISION) and create a new result version | MARK_REVISION template |
+| Revaluation | Open for 7 days after publication (per exam), once per paper; fee 0 by default | `exams.revaluation_days`, `exams.revaluation_fee` |
+| Payments | The demo uses a clearly labelled sandbox gateway; unfinished online attempts expire after 30 minutes; a late success callback still applies; overpayments become credit on account | `finance.payment_expiry_minutes`; gateway choice is an owner decision |
+| Refunds and scholarships | Refunds: accounts review, then principal. Scholarships: finance recommends (capped by the scheme), principal approves; awards apply to outstanding fees, tuition first | REFUND / SCHOLARSHIP templates |

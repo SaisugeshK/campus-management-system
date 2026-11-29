@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import {
   Activity, AlertTriangle, ArrowUpRight, Bell, CalendarClock, CalendarDays, CalendarPlus, CalendarRange, ClipboardCheck,
-  FilePlus2, FileStack, Inbox, LayoutGrid, Repeat2, Sparkles, UserPlus, Users, type LucideIcon,
+  FilePlus2, FileSearch, FileSpreadsheet, FileStack, GraduationCap, Inbox, LayoutGrid, Library, Repeat2, Sparkles, UserPlus, Users, Wallet,
+  type LucideIcon,
 } from "lucide-react";
 import { get } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -20,6 +21,8 @@ const TILE_ICONS: Record<string, LucideIcon> = {
   approvals: Inbox, "my-requests": FileStack, substitutions: Repeat2, appointment_requests: CalendarClock,
   appointment_proposals: CalendarClock, uncovered: AlertTriangle, "classes-today": CalendarDays,
   "admissions-review": Sparkles, "my-attendance": Activity, notifications: Bell, users: Users,
+  "my-fees": Wallet, "collections-today": Wallet, "fees-overdue": AlertTriangle, "marks-to-enter": FileSpreadsheet,
+  "marks-to-moderate": FileSpreadsheet, revaluations: FileSearch, "my-results": GraduationCap,
 };
 
 interface QuickAction { label: string; hint: string; to: string; icon: LucideIcon; show: boolean }
@@ -53,6 +56,9 @@ export function DashboardPage() {
   const actions: QuickAction[] = [
     { label: "Take attendance", hint: "Today's classes", to: "/classes", icon: ClipboardCheck, show: !!staffId },
     { label: "Review approvals", hint: "Waiting on you", to: "/approvals", icon: Inbox, show: can("approvals.decide") },
+    { label: "Pay fees", hint: "Dues and receipts", to: "/fees/me", icon: Wallet, show: !!me?.links?.studentId },
+    { label: "My courses", hint: "Materials, assignments", to: "/courses", icon: Library, show: !!me?.links?.studentId },
+    { label: "Enter marks", hint: "Papers open now", to: "/marks", icon: FileSpreadsheet, show: can("marks.enter") && !!staffId },
     { label: "Apply for leave", hint: "Request time off", to: "/leave", icon: CalendarRange, show: can("leave.request") },
     { label: "Book an appointment", hint: "Office hours", to: "/appointments/book", icon: CalendarPlus, show: can("appointments.book") },
     { label: "New request", hint: "Events, travel, buys", to: "/requests", icon: FilePlus2, show: can("requests.create") },

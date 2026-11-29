@@ -1,6 +1,7 @@
 # Work split — two developers, Phases 3–6
 
-Phases 0–2 are complete on `main`. The remaining web work is split into two **tracks** so two people (each with their
+Phases 0–3 are complete. Phase 3 (including fees, payments and scholarships) was built in one piece by the owner's
+decision, so Track B starts at Phase 4. The remaining web work is split into two **tracks** so two people (each with their
 own AI assistant — Claude Code, Cursor or other) can build in parallel with little overlap. Ownership is by module, not
 by phase: modules that depend on each other stay with the same owner.
 
@@ -13,10 +14,10 @@ by phase: modules that depend on each other stay with the same owner.
 
 | Phase | Module | Backend package | Notes |
 |---|---|---|---|
-| 3 | Curriculum (versioned syllabus, outcomes, proposals, batch mapping, lesson plans) | `curriculum` | PLAN 6.6 |
-| 3 | Course registration (electives, prerequisites, credits, degree progress) | `registration` | Uses `academics` subjects/offerings |
-| 3 | Learning materials (materials, assignments, submissions, feedback) | `materials` | Files via `FileAccessPolicy` |
-| 3 | Exams and results (schedule, eligibility snapshot, hall tickets, marks, moderation, grading rules, publication, revaluation, supplementary) | `exams` | Eligibility reads attendance % |
+| 3 (done) | Curriculum (versioned syllabus, outcomes, proposals, batch mapping, lesson plans) | `curriculum` | PLAN 6.6 |
+| 3 (done) | Course registration (electives, prerequisites, credits, degree progress) | `registration` | Uses `academics` subjects/offerings |
+| 3 (done) | Learning materials (materials, assignments, submissions, feedback) | `materials` | Files via `FileAccessPolicy` |
+| 3 (done) | Exams and results (schedule, eligibility snapshot, hall tickets, marks, moderation, grading rules, publication, revaluation, supplementary) | `exams` | Eligibility reads attendance % |
 | 4 | Circulars / news (draft → review → publish, audience, acknowledgment) | `content` | PLAN 6.8 |
 | 4 | Faculty achievements and evidence verification | `content` (achievements) | |
 | 4 | Event / trip / exam-participation permissions | `approvals` request types | Approval engine already exists |
@@ -30,9 +31,9 @@ by phase: modules that depend on each other stay with the same owner.
 
 | Phase | Module | Backend package | Notes |
 |---|---|---|---|
-| 3 | Fees (fee plans, installments, obligations, concessions, receipts, refunds, ledger) | `finance` | PLAN 6.7 — decimal amounts, immutable entries |
-| 3 | Payments (sandbox/mock adapter, idempotent callbacks, reconciliation) | `finance.payments` | Never trust frontend success |
-| 3 | Scholarships (applications, review, award) | `finance` | Approval engine |
+| 3 (done) | Fees (fee plans, installments, obligations, concessions, receipts, refunds, ledger) | `finance` | PLAN 6.7 — decimal amounts, immutable entries |
+| 3 (done) | Payments (sandbox/mock adapter, idempotent callbacks, reconciliation) | `finance.payments` | Never trust frontend success |
+| 3 (done) | Scholarships (applications, review, award) | `finance` | Approval engine |
 | 4 | Transport (vehicles, drivers, routes, stops, allocation with capacity, trips, maintenance, simulated GPS) | `transport` | Transport fees post to `finance` |
 | 4 | Library (catalog, copies, loans, renewals, reservations, fines) | `library` | Fines post to `finance` |
 | 4 | Resource bookings (rooms, labs, auditorium, equipment; overlap checks) | `resources` | Reuse the exclusion-constraint pattern from `appointments` |
@@ -91,6 +92,7 @@ Until the providing side exists, the consumer codes against an interface with a 
 ## Suggested order inside each track
 
 - **Track A:** curriculum → registration → exams/results (largest; start early) → materials → Phase 4 content → Phase 5.
-- **Track B:** fees + payments sandbox → scholarships → resource bookings → library → transport → activities → Phase 5.
+- **Track B:** resource bookings → library → transport (fees post through `finance`, already built) → activities → Phase 5.
 
-Fees and exams are the two Phase 3 modules others depend on, so each track starts with its dependency first.
+Phase 3 (including `finance` and `exams`) is done, so the cross-track contracts below already exist: use `FinanceStatus`,
+and post module fees as `fee_obligations` plus ledger `CHARGE` entries through `finance.Ledger`.

@@ -281,6 +281,9 @@ public class RegistrationService {
                     """, BigDecimal.class, cv);
             if (elect != null && elect.signum() > 0) byCat.put("ELECTIVE", new BigDecimal[]{elect, BigDecimal.ZERO});
             for (BigDecimal[] v : byCat.values()) required = required.add(v[0]);
+            // The curriculum's stated graduation requirement wins when later semesters are not entered yet.
+            BigDecimal min = jdbc.queryForObject("select min_credits from curriculum_versions where id = ?", BigDecimal.class, cv);
+            if (min != null && min.compareTo(required) > 0) required = min;
         }
         // Earned: the best passing current result per subject in credit-bearing exams.
         BigDecimal earned = BigDecimal.ZERO;

@@ -71,10 +71,12 @@ export function Layout() {
     });
   };
 
+  // An item may be listed twice for different audiences (e.g. "My courses" for staff and for students): keep one per path.
+  const seen = new Set<string>();
   const visible = NAV.map((s) => ({
     ...s,
     items: s.items.filter((i) => (!i.perm || i.perm.some((p) => can(p))) && (!i.roles || hasRole(...i.roles))
-        && (!i.link || me?.links?.[i.link])),
+        && (!i.link || me?.links?.[i.link]) && !seen.has(i.to) && !!seen.add(i.to)),
   })).filter((s) => s.items.length > 0);
 
   const primaryRole = me?.roles[0];

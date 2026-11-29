@@ -18,6 +18,13 @@ import {
   AdmissionDetailPage, AdmissionsPage, AdviseesPage, ClearanceTasksPage, MyChildrenPage, MyStaffRecordPage, MyStudentRecordPage,
   RecruitmentPage, StaffDetailPage, StaffPage, StudentDetailPage, StudentsPage,
 } from "../features/people/PeoplePages";
+import { CurriculaPage, CurriculumDetailPage } from "../features/curriculum/CurriculumPages";
+import { AssignmentPage, CoursePage, CoursesPage } from "../features/learning/LearningPages";
+import { MyRegistrationPage, RegistrationAdminPage } from "../features/registration/RegistrationPages";
+import { ExamDetailPage, ExamsPage, HallTicketsPage, MarkSheetPage, MarksPage, MyResultsPage, RevaluationsPage } from "../features/exams/ExamPages";
+import {
+  FeePlanPage, FeesAdminPage, MyFeesPage, PaymentsPage, ReceiptPage, SandboxCheckoutPage, ScholarshipsPage, StudentFeesPage,
+} from "../features/finance/FinancePages";
 
 export const routes: RouteObject[] = [
   { index: true, element: <DashboardPage /> },
@@ -70,4 +77,27 @@ export const routes: RouteObject[] = [
   { path: "appointments/book", element: <BookAppointmentPage /> },
   { path: "appointments/calendar", element: <ManageCalendarPage /> },
   { path: "appointments/:id", element: <AppointmentDetailPage /> },
+  // Phase 3
+  { path: "curricula", element: <CurriculaPage /> },
+  { path: "curricula/:id", element: <CurriculumDetailPage /> },
+  { path: "courses", element: <CoursesPage /> },
+  { path: "courses/:id", element: <CoursePage /> },
+  { path: "assignments/:id", element: <AssignmentPage /> },
+  { path: "registration", element: <MyRegistrationPage /> },
+  { path: "registrations", element: <RegistrationAdminPage /> },
+  { path: "exams", element: <ExamsPage /> },
+  { path: "exams/revaluations", element: <RevaluationsPage /> },
+  { path: "exams/:id", element: <ExamDetailPage /> },
+  { path: "marks", element: <MarksPage /> },
+  { path: "marks/:paperId", element: <MarkSheetPage /> },
+  { path: "results", element: <MyResultsPage /> },
+  { path: "hall-tickets", element: <HallTicketsPage /> },
+  { path: "fees", element: <FeesAdminPage /> },
+  { path: "fees/me", element: <MyFeesPage /> },
+  { path: "fees/students/:id", element: <StudentFeesPage /> },
+  { path: "fees/plans/:id", element: <FeePlanPage /> },
+  { path: "payments", element: <PaymentsPage /> },
+  { path: "payments/sandbox/:ref", element: <SandboxCheckoutPage /> },
+  { path: "receipts/:id", element: <ReceiptPage /> },
+  { path: "scholarships", element: <ScholarshipsPage /> },
 ];

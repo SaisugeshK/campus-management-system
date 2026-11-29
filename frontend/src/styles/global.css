@@ -175,3 +175,41 @@ dl.details dd { margin: 0; }
 .seg button { border: none; background: var(--surface); padding: 4px 10px; cursor: pointer; font: inherit; color: inherit; }
 .seg button + button { border-left: 1px solid var(--border); }
 .seg button[aria-pressed="true"] { background: var(--primary); color: var(--primary-contrast, #fff); }
+
+/* ---- Phase 3 screens */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.course-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow-sm); transition: border-color .15s, transform .15s; }
+.course-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); transform: translateY(-1px); }
+.course-code { align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 6px; }
+.course-meta { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; color: var(--text-subtle); }
+.course-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.progress { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.progress > span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width .3s; }
+.stepper { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 16px; padding: 0; counter-reset: step; }
+.stepper li { counter-increment: step; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-subtle); padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--surface-2); }
+.stepper li::before { content: counter(step); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--border); color: var(--text-muted); font-weight: 700; font-size: 11px; }
+.stepper li.done { color: var(--success); }
+.stepper li.done::before { background: var(--success); color: #fff; content: "✓"; }
+.stepper li.current { color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+.stepper li.current::before { background: var(--primary); color: var(--primary-text); }
+.hall-ticket, .receipt { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.hall-ticket header, .receipt header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 2px dashed var(--border); padding-bottom: 12px; }
+.ticket-no { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--primary); }
+.receipt { max-width: 640px; }
+.receipt-lines { width: 100%; border-collapse: collapse; }
+.receipt-lines td { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.receipt-lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.receipt-lines tr.total td { font-weight: 700; border-bottom: none; border-top: 2px solid var(--text); }
+.money-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.money-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.money-tile span { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+.money-tile strong { font-size: 22px; font-variant-numeric: tabular-nums; font-family: var(--font-display); }
+.money-tile.alert { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
+.money-tile.alert strong { color: var(--danger); }
+.credit { color: var(--success); }
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 40ch; }
+.sandbox-wrap { display: grid; place-items: center; padding: 24px 0; }
+.sandbox-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.sandbox-card h1 { font-size: 34px; font-family: var(--font-display); }
+.sandbox-banner { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--warning-soft); color: var(--warning); font-weight: 600; font-size: 13px; }
+.sandbox-foot { display: flex; align-items: center; gap: 6px; }
