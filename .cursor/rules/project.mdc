@@ -1,0 +1,18 @@
+---
+description: Project conventions for the College Management Application
+alwaysApply: true
+---
+
+Before writing code in this repository, read and follow:
+
+- @AGENTS.md — how code is structured here (backend packages, shared services, migrations, tests, frontend components).
+- @docs/WORK_SPLIT.md — which track owns which module, branch and migration-numbering rules.
+- @PLAN.md — the product specification and business rules (source of truth for behaviour).
+
+Key rules that are easy to miss:
+
+- No Docker. Tests run against the local PostgreSQL database `campus_test`.
+- Permission checks belong in the service layer, on every endpoint; the UI only hides controls.
+- Never edit a merged Flyway migration; rename your new migration to the next free number before opening a PR.
+- Create your own users in tests with `newUser(...)`; never modify or lock the shared demo accounts.
+- Run `cd backend && ./mvnw test` and `cd frontend && npm run typecheck && npm run lint && npm test` before a PR.

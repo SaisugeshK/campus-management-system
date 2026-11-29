@@ -373,3 +373,20 @@ Verify current versions and behavior when implementing:
 ## 18. Suggested first instruction to Claude
 
 > Read PLAN.md completely. Inspect the existing repository and create a requirement checklist. Start with Phase 0 and Phase 1 using Java Spring Boot, React TypeScript/Vite and PostgreSQL. Implement the single-JAR frontend packaging workflow, secure identity and permissions, migrations, approval-engine foundation and working tests. Keep all later agreed modules tracked. Do not purchase providers or activate production services. After each phase, show the runnable result, actual test evidence and remaining work, then continue through the approved scope.
+
+
+## 19. Team split for Phases 3–6
+
+Status at the time of the split: Phases 0–2 complete on `main`. From Phase 3 the work is shared by two developers,
+each using their own AI assistant (Claude Code and Cursor). The full split, cross-track contracts and collision rules
+are in `docs/WORK_SPLIT.md`; coding conventions every assistant must follow are in `AGENTS.md`.
+
+| Track | Scope |
+|---|---|
+| A — Academics | Phase 3: curriculum, registration, learning materials, exams and results. Phase 4: circulars, achievements, event/trip permissions. Phase 5: mentoring, certificates and transcripts, research, placements, quality. |
+| B — Operations & finance | Phase 3: fees, payment sandbox, scholarships. Phase 4: transport, library, resource bookings, activities. Phase 5: hostel, payroll, procurement and assets, student services, visitors and gate passes, alumni. |
+| Both | Phase 6: acceptance, imports and rollover, reports, security and performance hardening, runbooks. Phase 7 follows web acceptance. |
+
+Each module is built on a `feature/<module>` branch from `develop`, merged to `develop` by pull request with full test
+evidence, and `develop` is merged to `main` at each phase milestone. Phase acceptance criteria in section 14 and the
+definition of done in section 15 apply to both tracks unchanged.
