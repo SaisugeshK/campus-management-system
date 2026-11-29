@@ -1,0 +1,37 @@
+# Build outputs
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+node_modules/
+
+# Generated frontend copied into the JAR (see scripts/build)
+backend/src/main/resources/static/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/config/application-local.yml
+*.local.yml
+
+# Runtime data
+data/
+uploads/
+*.log
+logs/
+results.jtl
+tests/jmeter/report*/
+release/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local tool caches kept on the project drive
+.cache/
+*.tsbuildinfo
