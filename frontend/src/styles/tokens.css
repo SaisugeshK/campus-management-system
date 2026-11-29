@@ -1,6 +1,7 @@
 /* Design tokens. Components only use these variables, so themes stay consistent. */
 :root {
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
   --space-1: 4px;
@@ -48,7 +49,20 @@
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
   --shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
   --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.18);
-  --sidebar-width: 248px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  /* The sidebar stays deep navy in both themes; it is the app's anchor colour. */
+  --nav-bg: #111733;
+  --nav-bg-2: #171e3f;
+  --nav-text: #b8bfdc;
+  --nav-text-strong: #ffffff;
+  --nav-muted: #7a82a8;
+  --nav-hover: rgba(255, 255, 255, 0.06);
+  --nav-active: rgba(124, 136, 245, 0.18);
+  --nav-accent: #9aa6ff;
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --hero-from: #1a2150;
+  --hero-to: #3b4bdb;
   --topbar-height: 56px;
 }
 
@@ -80,6 +94,11 @@
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+    --nav-bg: #0c1024;
+    --nav-bg-2: #11162e;
+    --nav-border: rgba(255, 255, 255, 0.06);
+    --hero-from: #10142e;
+    --hero-to: #2c3699;
   }
 }
 
@@ -110,4 +129,9 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --nav-bg: #0c1024;
+  --nav-bg-2: #11162e;
+  --nav-border: rgba(255, 255, 255, 0.06);
+  --hero-from: #10142e;
+  --hero-to: #2c3699;
 }

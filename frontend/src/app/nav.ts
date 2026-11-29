@@ -1,7 +1,15 @@
 // Sidebar navigation. Items are shown when the user holds any listed permission or role; the server still enforces access.
+import {
+  Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
+  ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
+  LayoutDashboard, Layers, ListChecks, Mail, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
+  UserRound, UserRoundCheck, Users, UsersRound, Workflow, type LucideIcon,
+} from "lucide-react";
+
 export interface NavItem {
   label: string;
   to: string;
+  icon: LucideIcon;
   perm?: string[];
   roles?: string[];
   link?: string; // requires a profile link (e.g. studentId)
@@ -16,67 +24,67 @@ export const NAV: NavSection[] = [
   {
     title: "General",
     items: [
-      { label: "Dashboard", to: "/" },
-      { label: "Notifications", to: "/notifications" },
-      { label: "My requests", to: "/requests" },
-      { label: "Approvals", to: "/approvals", perm: ["approvals.decide"] },
+      { label: "Dashboard", to: "/", icon: LayoutDashboard },
+      { label: "Notifications", to: "/notifications", icon: Bell },
+      { label: "My requests", to: "/requests", icon: FileStack },
+      { label: "Approvals", to: "/approvals", icon: Inbox, perm: ["approvals.decide"] },
     ],
   },
   {
     title: "My college",
     items: [
-      { label: "My classes", to: "/classes", link: "staffId" },
-      { label: "Substitutions", to: "/substitutions", link: "staffId" },
-      { label: "My advisees", to: "/advisees", link: "staffId" },
-      { label: "My staff record", to: "/me/staff", link: "staffId" },
-      { label: "My record", to: "/me/student", link: "studentId" },
-      { label: "My attendance", to: "/attendance/me", link: "studentId" },
-      { label: "My children", to: "/me/children", link: "children" },
-      { label: "Leave", to: "/leave", perm: ["leave.request"] },
-      { label: "Appointments", to: "/appointments", perm: ["appointments.book", "appointments.host"] },
-      { label: "Manage calendar", to: "/appointments/calendar", perm: ["appointments.host"] },
-      { label: "Attendance corrections", to: "/attendance/corrections", perm: ["attendance.mark"] },
+      { label: "My classes", to: "/classes", icon: CalendarDays, link: "staffId" },
+      { label: "Substitutions", to: "/substitutions", icon: Repeat2, link: "staffId" },
+      { label: "My advisees", to: "/advisees", icon: UsersRound, link: "staffId" },
+      { label: "My staff record", to: "/me/staff", icon: UserRound, link: "staffId" },
+      { label: "My record", to: "/me/student", icon: UserRound, link: "studentId" },
+      { label: "My attendance", to: "/attendance/me", icon: Activity, link: "studentId" },
+      { label: "My children", to: "/me/children", icon: UsersRound, link: "children" },
+      { label: "Leave", to: "/leave", icon: CalendarRange, perm: ["leave.request"] },
+      { label: "Appointments", to: "/appointments", icon: CalendarClock, perm: ["appointments.book", "appointments.host"] },
+      { label: "Manage calendar", to: "/appointments/calendar", icon: CalendarCheck, perm: ["appointments.host"] },
+      { label: "Attendance corrections", to: "/attendance/corrections", icon: FileClock, perm: ["attendance.mark"] },
     ],
   },
   {
     title: "Academics",
     items: [
-      { label: "Timetables", to: "/timetables", perm: ["timetable.view", "timetable.manage"] },
-      { label: "Class allocations", to: "/academics/offerings", perm: ["timetable.manage"] },
-      { label: "Subjects", to: "/academics/subjects", perm: ["timetable.view", "timetable.manage"] },
-      { label: "Leave & coverage", to: "/coverage", perm: ["coverage.manage", "leave.approve"] },
+      { label: "Timetables", to: "/timetables", icon: Layers, perm: ["timetable.view", "timetable.manage"] },
+      { label: "Class allocations", to: "/academics/offerings", icon: GitBranch, perm: ["timetable.manage"] },
+      { label: "Subjects", to: "/academics/subjects", icon: BookOpen, perm: ["timetable.view", "timetable.manage"] },
+      { label: "Leave & coverage", to: "/coverage", icon: ClipboardCheck, perm: ["coverage.manage", "leave.approve"] },
     ],
   },
   {
     title: "People",
     items: [
-      { label: "Admissions", to: "/admissions", perm: ["admissions.view"] },
-      { label: "Students", to: "/students", perm: ["students.view"] },
-      { label: "Staff", to: "/staff", perm: ["staff.view"] },
-      { label: "Recruitment", to: "/recruitment", perm: ["staff.recruitment"] },
-      { label: "Staff attendance", to: "/staff-attendance", perm: ["attendance.staff_manage"] },
-      { label: "Clearance tasks", to: "/staff-clearance", perm: ["staff.manage", "library.manage", "fees.manage", "assets.manage"] },
+      { label: "Admissions", to: "/admissions", icon: Sparkles, perm: ["admissions.view"] },
+      { label: "Students", to: "/students", icon: GraduationCap, perm: ["students.view"] },
+      { label: "Staff", to: "/staff", icon: Users, perm: ["staff.view"] },
+      { label: "Recruitment", to: "/recruitment", icon: BriefcaseBusiness, perm: ["staff.recruitment"] },
+      { label: "Staff attendance", to: "/staff-attendance", icon: UserRoundCheck, perm: ["attendance.staff_manage"] },
+      { label: "Clearance tasks", to: "/staff-clearance", icon: ListChecks, perm: ["staff.manage", "library.manage", "fees.manage", "assets.manage"] },
     ],
   },
   {
     title: "Administration",
     items: [
-      { label: "Users", to: "/admin/users", perm: ["users.view"] },
-      { label: "Roles & permissions", to: "/admin/roles", perm: ["roles.view"] },
-      { label: "Approval templates", to: "/admin/workflows", perm: ["approvals.templates"] },
-      { label: "Policy settings", to: "/admin/settings", perm: ["settings.manage"] },
-      { label: "Audit log", to: "/admin/audit", perm: ["audit.view"] },
-      { label: "Demo mailbox", to: "/admin/mailbox", perm: ["settings.manage"] },
+      { label: "Users", to: "/admin/users", icon: UserCog, perm: ["users.view"] },
+      { label: "Roles & permissions", to: "/admin/roles", icon: ShieldCheck, perm: ["roles.view"] },
+      { label: "Approval templates", to: "/admin/workflows", icon: Workflow, perm: ["approvals.templates"] },
+      { label: "Policy settings", to: "/admin/settings", icon: Settings2, perm: ["settings.manage"] },
+      { label: "Audit log", to: "/admin/audit", icon: FileSearch, perm: ["audit.view"] },
+      { label: "Demo mailbox", to: "/admin/mailbox", icon: Mail, perm: ["settings.manage"] },
     ],
   },
   {
     title: "College setup",
     items: [
-      { label: "College profile", to: "/setup/college", perm: ["college.manage"] },
-      { label: "Departments", to: "/setup/departments" },
-      { label: "Academic calendar", to: "/setup/calendar" },
-      { label: "Programs & batches", to: "/setup/programs", perm: ["college.manage"] },
-      { label: "Rooms", to: "/setup/rooms", perm: ["college.manage"] },
+      { label: "College profile", to: "/setup/college", icon: School, perm: ["college.manage"] },
+      { label: "Departments", to: "/setup/departments", icon: Building2 },
+      { label: "Academic calendar", to: "/setup/calendar", icon: ScrollText },
+      { label: "Programs & batches", to: "/setup/programs", icon: ClipboardList, perm: ["college.manage"] },
+      { label: "Rooms", to: "/setup/rooms", icon: DoorOpen, perm: ["college.manage"] },
     ],
   },
 ];
