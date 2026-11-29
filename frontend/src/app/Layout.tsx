@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Bell, ChevronsLeft, ChevronsRight, GraduationCap, LogOut, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { get, post } from "../api/client";
 import type { Page } from "../api/types";
@@ -17,14 +18,58 @@ interface NotificationView {
   readAt: string | null;
 }
 
+function readPref(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writePref(key: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // storage unavailable: the choice lasts for this page only
+  }
+}
+
+export function initials(name?: string | null) {
+  if (!name) return "?";
+  const parts = name.replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.|Prof\.)\s+/i, "").split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
 export function Layout() {
   const { me, can, hasRole, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => readPref("sidebar-collapsed") === "1");
   const location = useLocation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
+
+  // Ctrl/⌘ + K jumps to search from anywhere.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      writePref("sidebar-collapsed", c ? null : "1");
+      return !c;
+    });
+  };
 
   const visible = NAV.map((s) => ({
     ...s,
@@ -32,35 +77,75 @@ export function Layout() {
         && (!i.link || me?.links?.[i.link])),
   })).filter((s) => s.items.length > 0);
 
+  const primaryRole = me?.roles[0];
+  const signOut = async () => {
+    await logout();
+    navigate("/login");
+  };
+
   return (
-    <div className="shell">
-      <a href="#main" className="sr-only">Skip to content</a>
+    <div className={`shell ${collapsed ? "collapsed" : ""}`}>
+      <a href="#main" className="skip-link">Skip to content</a>
       {menuOpen && <div className="scrim" onClick={() => setMenuOpen(false)} />}
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
-        <div className="brand"><img src="/favicon.svg" alt="" /> College Portal</div>
+        <div className="sidebar-head">
+          <Link to="/" className="brand" aria-label="College Portal home">
+            <span className="brand-mark" aria-hidden="true"><GraduationCap size={18} strokeWidth={2.2} /></span>
+            <span className="brand-name">College Portal</span>
+          </Link>
+          <button type="button" className="sidebar-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={18} /></button>
+        </div>
         <nav className="nav" aria-label="Main navigation">
           {visible.map((s) => (
-            <div key={s.title} style={{ display: "contents" }}>
+            <div key={s.title} className="nav-group">
               <div className="nav-section">{s.title}</div>
-              {s.items.map((i) => <NavLink key={i.to} to={i.to} end={i.to === "/"}>{i.label}</NavLink>)}
+              {s.items.map((i) => {
+                const Icon = i.icon;
+                return (
+                  <NavLink key={i.to} to={i.to} end={i.to === "/"} title={collapsed ? i.label : undefined}>
+                    <Icon className="nav-icon" size={18} strokeWidth={1.9} aria-hidden="true" />
+                    <span className="nav-label">{i.label}</span>
+                  </NavLink>
+                );
+              })}
             </div>
           ))}
         </nav>
+        <div className="sidebar-foot">
+          <Link to="/profile" className="user-card" title={collapsed ? me?.displayName : undefined}>
+            <span className="avatar" aria-hidden="true">{initials(me?.displayName)}</span>
+            <span className="user-meta">
+              <span className="user-name">{me?.displayName}</span>
+              <span className="user-role">{primaryRole ? primaryRole.name + (primaryRole.departmentName ? ` · ${primaryRole.departmentName}` : "") : ""}</span>
+            </span>
+          </Link>
+          <button type="button" className="collapse-btn" onClick={toggleCollapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-pressed={collapsed}>
+            {collapsed ? <ChevronsRight size={16} /> : <><ChevronsLeft size={16} /><span>Collapse</span></>}
+          </button>
+        </div>
       </aside>
       <div className="main">
         {me?.environment !== "prod" && (
-          <div className="demo-banner" role="note">Demo environment — synthetic data; emails, payments and GPS are simulated.</div>
+          <div className="demo-banner" role="note"><span className="demo-dot" aria-hidden="true" />Demo environment · synthetic data; emails, payments and GPS are simulated</div>
         )}
         <header className="topbar">
-          <Button variant="ghost" className="icon-btn menu-toggle" aria-label="Open menu" onClick={() => setMenuOpen(true)}>☰</Button>
+          <button type="button" className="icon-btn ghost menu-toggle" aria-label="Open menu" onClick={() => setMenuOpen(true)}><Menu size={20} /></button>
           <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); if (search.trim()) navigate(`/search?q=${encodeURIComponent(search.trim())}`); }}>
+            <Search className="search-icon" size={16} aria-hidden="true" />
             <label htmlFor="global-search" className="sr-only">Search</label>
-            <input id="global-search" className="input" type="search" placeholder="Search people, requests, records…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input id="global-search" ref={searchRef} className="input" type="search" placeholder="Search people, requests, records…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <kbd className="search-kbd" aria-hidden="true">Ctrl K</kbd>
           </form>
-          <div style={{ flex: 1 }} />
-          <NotificationBell />
-          <NavLink to="/profile" className="btn btn-ghost" title="Profile">{me?.displayName}</NavLink>
-          <Button size="sm" onClick={async () => { await logout(); navigate("/login"); }}>Sign out</Button>
+          <div className="topbar-actions">
+            <Link to="/search" className="icon-btn ghost search-mobile" aria-label="Search"><Search size={18} /></Link>
+            <ThemeSwitch />
+            <NotificationBell />
+            <Link to="/profile" className="topbar-user" title="Your profile">
+              <span className="avatar sm" aria-hidden="true">{initials(me?.displayName)}</span>
+              <span className="topbar-user-name">{me?.displayName}</span>
+            </Link>
+            <button type="button" className="icon-btn ghost" aria-label="Sign out" title="Sign out" onClick={signOut}><LogOut size={18} /></button>
+          </div>
         </header>
         <main id="main" className="content">
           <Outlet />
@@ -68,6 +153,25 @@ export function Layout() {
       </div>
     </div>
   );
+}
+
+/** Cycles system → light → dark; "system" follows the device setting. */
+function ThemeSwitch() {
+  const [mode, setMode] = useState<string>(() => readPref("theme") ?? "system");
+  const next = mode === "system" ? "light" : mode === "light" ? "dark" : "system";
+  const apply = () => {
+    if (next === "system") {
+      document.documentElement.removeAttribute("data-theme");
+      writePref("theme", null);
+    } else {
+      document.documentElement.setAttribute("data-theme", next);
+      writePref("theme", next);
+    }
+    setMode(next);
+  };
+  const Icon = mode === "light" ? Sun : mode === "dark" ? Moon : Monitor;
+  const label = `Theme: ${mode}. Switch to ${next}`;
+  return <button type="button" className="icon-btn ghost" aria-label={label} title={label} onClick={apply}><Icon size={18} /></button>;
 }
 
 function NotificationBell() {
@@ -79,10 +183,10 @@ function NotificationBell() {
   const n = count.data?.count ?? 0;
   return (
     <div style={{ position: "relative" }}>
-      <Button variant="ghost" className="icon-btn" aria-label={`Notifications (${n} unread)`} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span aria-hidden="true">🔔</span>
+      <button type="button" className="icon-btn ghost" aria-label={`Notifications (${n} unread)`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Bell size={18} />
         {n > 0 && <span className="notif-dot">{n > 99 ? "99+" : n}</span>}
-      </Button>
+      </button>
       {open && (
         <div className="popover" role="dialog" aria-label="Recent notifications">
           <div className="card-header"><h3>Notifications</h3>
