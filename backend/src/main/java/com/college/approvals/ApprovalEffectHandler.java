@@ -13,6 +13,13 @@ public interface ApprovalEffectHandler {
     default void onSubmitted(ApprovalRequest request) {
     }
 
+    /**
+     * Policy check before a decision is recorded; throw an ApiException to block it (e.g. leave that still has
+     * uncovered classes). {@code completesRequest} is true when an approval would complete the whole request.
+     */
+    default void beforeDecision(ApprovalRequest request, String action, boolean completesRequest) {
+    }
+
     void onApproved(ApprovalRequest request);
 
     default void onRejected(ApprovalRequest request) {

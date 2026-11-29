@@ -162,9 +162,14 @@ public class UserAdminService {
             u = users.save(u);
             audit.record("user.create", "User", u.getId(), "Created " + normalized);
         }
-        grantInternal(u.getId(), roleCode, departmentId, LocalDate.now(props.zone()), null);
+        if (roleCode != null) grantInternal(u.getId(), roleCode, departmentId, LocalDate.now(props.zone()), null);
         if (invite && u.getStatus() == User.Status.INVITED) authService.sendInvitation(u);
         return u;
+    }
+
+    /** Invited account whose roles are assigned separately by an administrator (e.g. non-teaching staff). */
+    public User createInvitedAccountWithoutRole(String email, String displayName, String phone, boolean invite) {
+        return createInvitedAccount(email, displayName, phone, null, null, invite);
     }
 
     public UserDetail update(UUID id, UpdateUserRequest req) {

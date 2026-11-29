@@ -1,6 +1,7 @@
 package com.college.organization;
 
 import com.college.organization.OrganizationDtos.*;
+import com.college.shared.lookup.Lookups;
 import com.college.shared.security.CurrentUser;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -27,9 +28,12 @@ public class OrganizationController {
     private final OrganizationService org;
     private final CurrentUser currentUser;
 
-    public OrganizationController(OrganizationService org, CurrentUser currentUser) {
+    private final Lookups lookups;
+
+    public OrganizationController(OrganizationService org, CurrentUser currentUser, Lookups lookups) {
         this.org = org;
         this.currentUser = currentUser;
+        this.lookups = lookups;
     }
 
     @GetMapping("/college")
@@ -148,7 +152,10 @@ public class OrganizationController {
     @GetMapping("/college/sections")
     public List<SectionView> sections(@RequestParam(required = false) UUID batchId) {
         currentUser.get();
-        return org.sections(batchId);
+        List<SectionView> list = org.sections(batchId);
+        java.util.Map<UUID, String> labels = lookups.sections(list.stream().map(SectionView::id).toList());
+        return list.stream().map(v -> v.withLabel(labels.get(v.id())))
+                .sorted(java.util.Comparator.comparing(v -> v.label() == null ? v.name() : v.label())).toList();
     }
 
     @PostMapping("/college/sections")

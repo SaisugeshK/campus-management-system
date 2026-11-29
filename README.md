@@ -60,6 +60,14 @@ is synthetic and is never loaded in production.
 | `hod.cse`, `hod.ece`, `hod.mech`, `hod.mba` | HOD (and faculty) of their department |
 | `anita.rao`, `vikram.singh`, `meera.nair`, `arjun.das` (CSE), `farah.khan`, `rahul.verma`, `deepa.kulkarni` (ECE), `joseph.mathew`, `sneha.reddy` (MECH), `nikhil.joshi` (MBA) | Faculty |
 | `hr`, `office`, `accounts`, `exams`, `transport`, `driver1`, `driver2`, `library`, `warden`, `placement`, `resources`, `quality`, `publisher`, `assistant` | One operational role each |
+| `aarav.kumar`, `diya.sharma`, … (16 students, CSE first year, sections A and B) | Student |
+| `guardian` | Guardian linked to `aarav.kumar` |
+
+Phase 2 demo data: staff records for every faculty member and office user; CSE first-year subjects, class allocations and
+published timetables for sections A and B; two weeks of attendance history (yesterday's classes are left open so faculty
+see attendance to take; `ishaan.patel` and `bhavya.das` are below the attendance minimum); `meera.nair` and `arjun.das`
+advise sections A and B; the principal and `hod.cse` publish afternoon office hours, and `assistant` manages the
+principal's calendar; four admission applications in different states.
 
 Captured emails (invitations, password resets, notifications) are visible to the admin under **Administration → Demo mailbox**.
 

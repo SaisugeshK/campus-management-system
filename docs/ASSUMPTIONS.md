@@ -16,6 +16,7 @@ or **Approval templates** — unless noted. Resolve each before its workflow goe
 | Purchases / reimbursements | HOD → Finance → Principal at or above 50,000 | PURCHASE / REIMBURSEMENT templates |
 | Student permission | Adviser; HOD as well when longer than 2 days | STUDENT_LEAVE template |
 | Appointments | Pending requests reserve the slot for 60 minutes; recurring series limited to 26 occurrences | `appointments.*` |
+| Appointment details | Meetings the host (or their assistant) schedules on the host's own calendar are confirmed immediately; requests from others need acceptance. Blocking time does not cancel existing bookings, the host is notified of clashes instead. Declining a host's counter-proposal to a pending request withdraws the request; declining a proposal to move an accepted meeting keeps the original time. A reschedule resets invited participants' responses. Host-only notes are visible to the host and the note's author, not to assistants. College-wide holidays remove slots | Code rules |
 | Library | 14-day loans, 4 concurrent, fine 2/day, 2 renewals | `library.*` |
 | Exams | 40% pass mark by default; grading rules are versioned per exam | `exams.pass_percent`, grade rule versions |
 | Self-approval | Never allowed. If nobody except the requester can decide a stage, it is re-routed to the escalation role (default Principal) and recorded in the history | Code rule |

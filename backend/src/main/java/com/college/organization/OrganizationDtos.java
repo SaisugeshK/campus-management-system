@@ -98,9 +98,14 @@ public final class OrganizationDtos {
                                @Min(1) @Max(16) Integer currentTermNo, @Pattern(regexp = "ACTIVE|GRADUATED|ARCHIVED") String status) {
     }
 
-    public record SectionView(UUID id, UUID batchId, String name, int capacity, Long version) {
+    public record SectionView(UUID id, UUID batchId, String name, int capacity, Long version, String label) {
         static SectionView of(Section s) {
-            return new SectionView(s.getId(), s.getBatchId(), s.getName(), s.getCapacity(), s.getVersion());
+            return new SectionView(s.getId(), s.getBatchId(), s.getName(), s.getCapacity(), s.getVersion(), null);
+        }
+
+        /** Same section with a readable label such as "BTECH-CSE 2025-2029 - A". */
+        public SectionView withLabel(String l) {
+            return new SectionView(id, batchId, name, capacity, version, l);
         }
     }
 

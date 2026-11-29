@@ -256,7 +256,8 @@ public class ApprovalService {
                     : ("PRINCIPAL".equals(s.getApproverRole()) ? "SUPER_ADMIN" : "PRINCIPAL");
             String note = "Re-routed from " + s.getApproverRole() + " to " + target + ": no independent approver available";
             s.setApproverRole(target);
-            s.setApproverScope("COLLEGE");
+            // An HOD escalation stays within the request's department; other roles act college-wide.
+            s.setApproverScope("HOD".equals(target) && r.getDepartmentId() != null ? "DEPARTMENT" : "COLLEGE");
             s.setNamedUserId(null);
             s.setEscalateToRole(null);
             s.setName(s.getName() + " (re-routed)");
@@ -301,6 +302,8 @@ public class ApprovalService {
         if (!"APPROVE".equals(d.action()) && (d.comment() == null || d.comment().isBlank())) {
             throw ApiException.badRequest("comment_required", "A comment is required to reject or return a request");
         }
+        ApprovalEffectHandler hook = handlers.get(r.getRequestType());
+        if (hook != null) hook.beforeDecision(r, d.action(), "APPROVE".equals(d.action()) && wouldComplete(r, stage));
         try {
             record(r, stage.getId(), d.action(), d.comment(), ctx.userId(), authority.onBehalfOf());
             decisions.flush();
@@ -342,6 +345,35 @@ public class ApprovalService {
                 d.comment() == null ? Map.of("stage", stage.getName()) : Map.of("stage", stage.getName(), "comment", d.comment()),
                 authority.onBehalfOf());
         return requests.save(r);
+    }
+
+    /** True when one more approval on this stage would finish the request (no other open or later stages). */
+    private boolean wouldComplete(ApprovalRequest r, RequestStage stage) {
+        if (stage.getApprovals() + 1 < stage.getQuorum()) return false;
+        return stages.findByRequestIdAndRound(r.getId(), r.getRound()).stream()
+                .filter(s -> !s.getId().equals(stage.getId()))
+                .noneMatch(s -> RequestStage.WAITING.equals(s.getStatus()) || RequestStage.PENDING.equals(s.getStatus()));
+    }
+
+    /** Creates and immediately submits a request for the current user (domain modules). */
+    public ApprovalRequest submitForSubject(String type, String title, UUID departmentId, BigDecimal amount, Object payload,
+                                            String subjectType, UUID subjectId) {
+        ApprovalRequest r = createForSubject(type, title, departmentId, amount, payload, subjectType, subjectId);
+        return submit(r.getId());
+    }
+
+    /** Cancels a request on behalf of its owning domain record (e.g. leave withdrawn), if still open. */
+    public void cancelForSubject(UUID requestId, String reason) {
+        ApprovalRequest r = lock(requestId);
+        if (EnumSet.of(ApprovalRequest.Status.DRAFT, ApprovalRequest.Status.PENDING, ApprovalRequest.Status.RETURNED)
+                .contains(r.getStatus())) {
+            cancelOpenStages(r);
+            r.setStatus(ApprovalRequest.Status.CANCELLED);
+            r.setCompletedAt(Instant.now());
+            r.setCurrentSeq(null);
+            record(r, null, "CANCEL", reason, currentUser.findId().orElse(null), null);
+            requests.save(r);
+        }
     }
 
     private void closeStage(RequestStage s, String status, Instant now) {

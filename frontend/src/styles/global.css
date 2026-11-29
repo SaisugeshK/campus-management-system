@@ -187,3 +187,23 @@ dl.details dd { margin: 0; }
 .slot { border-radius: var(--radius-sm); padding: 4px 6px; background: var(--primary-soft); color: var(--text); margin-bottom: 4px; }
 .slot.cancelled { background: var(--neutral-soft); text-decoration: line-through; color: var(--text-subtle); }
 .slot.substituted { background: var(--warning-soft); }
+
+/* ---- Phase 2 screens */
+.row.wrap { flex-wrap: wrap; }
+.small { font-size: var(--text-sm); }
+.input-sm { padding: 2px 6px; font-size: var(--text-sm); }
+.list-item { display: block; width: 100%; text-align: left; background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.list-item:hover strong, .list-item.selected strong { color: var(--primary); }
+.list > li:has(.list-item.selected) { background: var(--primary-soft); }
+.note { border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
+.note:last-child { border-bottom: none; }
+.tt-grid { display: grid; grid-template-columns: 90px repeat(6, minmax(110px, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow-x: auto; }
+.tt-grid > div { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; min-height: 64px; font-size: var(--text-sm); }
+.tt-grid .head { background: var(--surface-2); font-weight: 600; min-height: auto; text-align: center; }
+.tt-grid button.cell { width: 100%; height: 100%; text-align: left; background: none; border: 1px dashed transparent; cursor: pointer; color: inherit; font: inherit; }
+.tt-grid button.cell:hover { border-color: var(--border-strong, var(--border)); }
+.att-row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.seg button { border: none; background: var(--surface); padding: 4px 10px; cursor: pointer; font: inherit; color: inherit; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--primary); color: var(--primary-contrast, #fff); }
