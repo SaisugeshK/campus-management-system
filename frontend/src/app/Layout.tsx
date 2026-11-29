@@ -36,9 +36,9 @@ export function Layout() {
     <div className="shell">
       <a href="#main" className="sr-only">Skip to content</a>
       {menuOpen && <div className="scrim" onClick={() => setMenuOpen(false)} />}
-      <aside className={`sidebar ${menuOpen ? "open" : ""}`} aria-label="Main navigation">
+      <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <div className="brand"><img src="/favicon.svg" alt="" /> College Portal</div>
-        <nav className="nav">
+        <nav className="nav" aria-label="Main navigation">
           {visible.map((s) => (
             <div key={s.title} style={{ display: "contents" }}>
               <div className="nav-section">{s.title}</div>

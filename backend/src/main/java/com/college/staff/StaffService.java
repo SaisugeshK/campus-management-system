@@ -285,6 +285,12 @@ public class StaffService {
         Staff s = staff.findForUpdate(id).orElseThrow(() -> ApiException.notFound("Staff member"));
         org.department(req.departmentId());
         if (s.getDepartmentId().equals(req.departmentId())) throw ApiException.rule("same_department", "Already in this department");
+        for (StaffAssignment open : assignments.findByStaffIdOrderByFromDateDesc(id)) {
+            if (open.getToDate() == null && !open.getFromDate().isBefore(req.effectiveFrom())) {
+                throw ApiException.rule("transfer_date", "The transfer must take effect after " + open.getFromDate()
+                        + ", when the current assignment started");
+            }
+        }
         for (StaffAssignment a : assignments.findByStaffIdOrderByFromDateDesc(id)) {
             if (a.getToDate() == null) {
                 a.setToDate(req.effectiveFrom().minusDays(1));
@@ -302,7 +308,12 @@ public class StaffService {
         UUID oldDept = s.getDepartmentId();
         if (s.getUserId() != null) {
             for (UserRole ur : userRoles.findActiveAssignments(s.getUserId())) {
-                if (oldDept.equals(ur.getDepartmentId()) && "FACULTY".equals(ur.getRole().getCode())) {
+                if (oldDept.equals(ur.getDepartmentId()) && "FACULTY".equals(ur.getRole().getCode())
+                        && !ur.getValidFrom().isBefore(req.effectiveFrom())) {
+                    // The grant only starts on or after the transfer date: move it rather than end it before it began.
+                    ur.setDepartmentId(req.departmentId());
+                    userRoles.save(ur);
+                } else if (oldDept.equals(ur.getDepartmentId()) && "FACULTY".equals(ur.getRole().getCode())) {
                     ur.setValidTo(req.effectiveFrom().minusDays(1));
                     userRoles.save(ur);
                     UserRole next = new UserRole();

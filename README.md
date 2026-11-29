@@ -92,6 +92,8 @@ Paths at the single URL: `/` and every client route serve the React app; `/api/v
 |---|---|
 | Backend unit + integration (real PostgreSQL `campus_test`; schema rebuilt per run) | `cd backend && ./mvnw test` |
 | Frontend unit | `cd frontend && npm test` |
+| Browser (Playwright, against the packaged JAR) | `node scripts/build/build.mjs --skip-tests`, then `cd frontend && npx playwright test` (first time: `npm run e2e:install`). Uses the demo profile and `campus_dev`; `E2E_BASE_URL` targets a running instance |
+| OpenAPI contract export | `node scripts/build/export-openapi.mjs` → `contracts/openapi/openapi.json` |
 | Frontend lint / typecheck | `npm run lint`, `npm run typecheck` |
 
 Integration tests use the local PostgreSQL test database instead of Testcontainers, because Docker is not used on

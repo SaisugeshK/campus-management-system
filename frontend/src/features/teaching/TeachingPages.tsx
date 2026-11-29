@@ -7,7 +7,7 @@ import { CrudPage } from "../../components/CrudPage";
 import { DataTable } from "../../components/DataTable";
 import { FormDialog } from "../../components/FormDialog";
 import { useOptions } from "../../components/Form";
-import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorBox, PageHeader, Spinner, StatusBadge, Tabs } from "../../components/ui";
+import { Badge, Button, Card, ConfirmButton, Dialog, EmptyState, ErrorBox, PageHeader, Spinner, StatusBadge, Tabs } from "../../components/ui";
 import { useToast } from "../../components/Toast";
 import { addDays, fmtDate, fmtDateTime, fmtNumber, fmtTime, humanize, todayIso } from "../../lib/format";
 
@@ -57,6 +57,8 @@ export function MySchedulePage() {
           <Button size="sm" onClick={() => setStart(addDays(start, -7))}>← Previous week</Button>
           <Button size="sm" onClick={() => setStart(weekStart(todayIso()))}>This week</Button>
           <Button size="sm" onClick={() => setStart(addDays(start, 7))}>Next week →</Button>
+          <Link className="btn btn-sm" to="/timetable/swaps">Swaps</Link>
+          <ExtraClassButton />
         </>} />
       {(pending.data ?? []).length > 0 && (
         <Card title={<h3>Attendance to take <Badge tone="warning">{pending.data!.length}</Badge></h3>} bodyless>
@@ -133,7 +135,10 @@ export function AttendanceSheetPage() {
     <>
       <PageHeader title={s.offeringLabel} crumbs={<Link to="/classes">My classes</Link>}
         description={<>{fmtDate(s.sessionDate)} · {s.slotName} {fmtTime(s.startAt)}–{fmtTime(s.endAt)} · {s.roomCode ?? "No room"} · <StatusBadge status={s.attendanceStatus} /></>}
-        actions={sh.canMark && <Button variant="primary" loading={busy} onClick={submit}>Submit attendance</Button>} />
+        actions={<>
+          <SessionChangeActions session={s} onChanged={() => qc.invalidateQueries({ queryKey: ["attendance-sheet", id] })} />
+          {sh.canMark && <Button variant="primary" loading={busy} onClick={submit}>Submit attendance</Button>}
+        </>} />
       {s.substitution && <div className="alert alert-warning">You are substituting for {s.scheduledStaffName}. Your marking access lasts only for this session.</div>}
       {sh.message && <div className="alert alert-info">{sh.message}</div>}
       {sh.lockAt && sh.canMark && <p className="muted">Attendance locks at {fmtDateTime(sh.lockAt)}; after that changes need an approved correction.</p>}
@@ -432,8 +437,10 @@ export function StaffAttendancePage() {
   const canManage = can("attendance.staff_manage");
   return (
     <>
-      <PageHeader title="Staff attendance" description="Daily attendance for teaching and non-teaching staff. Biometric imports can be added through the import API."
-        actions={tab === "day" && canManage && Object.keys(edits).length > 0 && (
+      <PageHeader title="Staff attendance" description="Daily attendance for teaching and non-teaching staff, entered here or imported from a biometric export."
+        actions={<>
+          {canManage && <BiometricImportButton onDone={() => qc.invalidateQueries({ queryKey: ["staff-att"] })} />}
+          {tab === "day" && canManage && Object.keys(edits).length > 0 && (
           <Button variant="primary" onClick={async () => {
             try {
               await post("/api/v1/attendance/staff", { day, marks: Object.entries(edits).map(([staffId, status]) => ({ staffId, status })) });
@@ -442,7 +449,8 @@ export function StaffAttendancePage() {
               toast("success", "Saved");
             } catch (e) { toast("error", (e as Error).message); }
           }}>Save {Object.keys(edits).length} change(s)</Button>
-        )} />
+          )}
+        </>} />
       <Tabs value={canManage ? tab : "me"} onChange={setTab} tabs={[...(canManage ? [{ id: "day" as const, label: "By day" }] : []), { id: "me" as const, label: "My record" }]} />
       {tab === "day" && canManage ? (
         <Card title={<input type="date" className="input" aria-label="Day" value={day} onChange={(e) => { setDay(e.target.value); setEdits({}); }} />} bodyless>
@@ -467,6 +475,199 @@ export function StaffAttendancePage() {
           ]} />
         </Card>
       )}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ class changes: cancel, reschedule, extra, swaps
+
+interface Swap {
+  id: string; requesterStaffId: string; requesterName: string; counterpartStaffId: string; counterpartName: string;
+  sessionA: SessionView; sessionB: SessionView; status: string; note: string | null; createdAt: string;
+}
+
+const sessionLabel = (s: SessionView) => `${fmtDate(s.sessionDate)} ${s.slotName} · ${s.offeringLabel.split(" — ")[0]}`;
+const classSlotOptions = (slots?: Slot[]) =>
+  (slots ?? []).filter((x) => x.slotType === "CLASS").map((x) => ({ value: x.id, label: `${x.name} ${x.startTime.slice(0, 5)}` }));
+const roomLabel = (r: any) => `${r.code} ${r.name}`;
+
+/** Cancel / reschedule (timetable managers) and offer a swap (the assigned teacher) for one upcoming class. */
+function SessionChangeActions({ session, onChanged }: { session: SessionView; onChanged: () => void }) {
+  const { can, me } = useAuth();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const [dialog, setDialog] = useState<null | "reschedule" | "swap">(null);
+  const slots = useQuery({ queryKey: ["tt-slots"], queryFn: () => get<Slot[]>("/api/v1/timetables/slots"), enabled: dialog !== null });
+  const others = useQuery({
+    queryKey: ["swap-candidates", session.sectionId, session.sessionDate],
+    queryFn: () => get<SessionView[]>("/api/v1/sessions", { sectionId: session.sectionId, from: todayIso(), to: addDays(session.sessionDate, 14) }),
+    enabled: dialog === "swap",
+  });
+  const open = session.status === "SCHEDULED" && session.attendanceStatus === "NOT_TAKEN" && session.sessionDate >= todayIso();
+  if (!open) return null;
+  const mine = me?.links?.staffId === session.assignedStaffId;
+  const manage = can("timetable.manage");
+  return (
+    <>
+      {mine && <Button onClick={() => setDialog("swap")}>Offer swap</Button>}
+      {manage && <Button onClick={() => setDialog("reschedule")}>Reschedule</Button>}
+      {manage && <ConfirmButton label="Cancel class" variant="danger" title="Cancel this class" requireReason
+        message="Students and the teacher are notified. Cancelled classes never count towards attendance."
+        onConfirm={async (reason) => { await post(`/api/v1/sessions/${session.id}/cancel`, { reason }); toast("success", "Class cancelled"); onChanged(); }} />}
+      <FormDialog title="Reschedule class" open={dialog === "reschedule"} onClose={() => setDialog(null)} submitLabel="Reschedule"
+        intro={<p>Teacher, section and room availability are checked. The original class is kept as cancelled.</p>}
+        fields={[
+          { name: "date", label: "New date", type: "date", required: true },
+          { name: "slotId", label: "Period", type: "select", required: true, options: classSlotOptions(slots.data) },
+          { name: "roomId", label: "Room (blank keeps the current one)", type: "select", optionsFrom: { endpoint: "/api/v1/college/rooms", label: roomLabel } },
+          { name: "reason", label: "Reason", type: "textarea", required: true, span: 2 },
+        ]}
+        initial={{ date: session.sessionDate, slotId: session.slotId }}
+        onSubmit={async (v) => {
+          const moved = await post<SessionView>(`/api/v1/sessions/${session.id}/reschedule`, v);
+          toast("success", "Class rescheduled");
+          navigate(`/attendance/sessions/${moved.id}`);
+        }} />
+      <FormDialog title="Offer a class swap" open={dialog === "swap"} onClose={() => setDialog(null)} submitLabel="Send request"
+        intro={<p>The other teacher must accept. Swap {sessionLabel(session)} with:</p>}
+        fields={[
+          { name: "otherSessionId", label: "Their class", type: "select", required: true, span: 2,
+            options: (others.data ?? []).filter((o) => o.assignedStaffId !== session.assignedStaffId && o.status === "SCHEDULED")
+              .map((o) => ({ value: o.id, label: `${sessionLabel(o)} — ${o.assignedStaffName}` })) },
+          { name: "note", label: "Note", type: "textarea", span: 2 },
+        ]}
+        onSubmit={async (v) => {
+          await post("/api/v1/sessions/swaps", { mySessionId: session.id, ...v });
+          toast("success", "Swap requested");
+          navigate("/timetable/swaps");
+        }} />
+    </>
+  );
+}
+
+function ExtraClassButton() {
+  const { me } = useAuth();
+  const toast = useToast();
+  const qc = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const staffId = me?.links?.staffId as string | undefined;
+  const terms = useQuery({ queryKey: ["terms"], queryFn: () => get<any[]>("/api/v1/college/terms"), enabled: open });
+  const term = (terms.data ?? []).find((t) => t.status === "ACTIVE");
+  const offerings = useQuery({
+    queryKey: ["my-offerings", term?.id], queryFn: () => get<any[]>("/api/v1/offerings", { termId: term.id, staffId }),
+    enabled: open && !!term && !!staffId,
+  });
+  const slots = useQuery({ queryKey: ["tt-slots"], queryFn: () => get<Slot[]>("/api/v1/timetables/slots"), enabled: open });
+  if (!staffId) return null;
+  return (
+    <>
+      <Button size="sm" onClick={() => setOpen(true)}>Extra class</Button>
+      <FormDialog title="Schedule an extra class" open={open} onClose={() => setOpen(false)} submitLabel="Schedule"
+        fields={[
+          { name: "offeringId", label: "Class", type: "select", required: true, span: 2,
+            options: (offerings.data ?? []).map((o) => ({ value: o.id, label: `${o.subjectCode} ${o.subjectName} — ${o.sectionName}` })) },
+          { name: "date", label: "Date", type: "date", required: true },
+          { name: "slotId", label: "Period", type: "select", required: true, options: classSlotOptions(slots.data) },
+          { name: "roomId", label: "Room", type: "select", optionsFrom: { endpoint: "/api/v1/college/rooms", label: roomLabel } },
+        ]}
+        initial={{ date: addDays(todayIso(), 1) }}
+        onSubmit={async (v) => {
+          await post("/api/v1/sessions/extra", v);
+          toast("success", "Extra class scheduled");
+          qc.invalidateQueries({ queryKey: ["sessions"] });
+        }} />
+    </>
+  );
+}
+
+export function SwapsPage() {
+  const { me } = useAuth();
+  const qc = useQueryClient();
+  const toast = useToast();
+  const q = useQuery({ queryKey: ["swaps"], queryFn: () => get<Swap[]>("/api/v1/sessions/swaps") });
+  const myStaff = me?.links?.staffId as string | undefined;
+  const act = async (id: string, action: "accept" | "decline" | "cancel", msg: string) => {
+    try {
+      await post(`/api/v1/sessions/swaps/${id}/${action}`);
+      toast("success", msg);
+      qc.invalidateQueries({ queryKey: ["swaps"] });
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+    } catch (e) {
+      toast("error", (e as Error).message);
+    }
+  };
+  return (
+    <>
+      <PageHeader title="Class swaps" crumbs={<Link to="/classes">My classes</Link>}
+        description="Swap requests with other teachers. Offer a swap from one of your upcoming classes; the other teacher must accept." />
+      <Card bodyless>
+        <DataTable rows={q.data} loading={q.isLoading} error={q.error} rowKey={(r) => r.id} empty={<EmptyState title="No swap requests" />} columns={[
+          { key: "createdAt", header: "Requested", render: (r) => fmtDateTime(r.createdAt) },
+          { key: "who", header: "Between", render: (r) => `${r.requesterName} ↔ ${r.counterpartName}` },
+          { key: "a", header: "Requester's class", render: (r) => sessionLabel(r.sessionA) },
+          { key: "b", header: "Counterpart's class", render: (r) => sessionLabel(r.sessionB) },
+          { key: "note", header: "Note", render: (r) => r.note ?? "" },
+          { key: "status", header: "Status", render: (r) => <StatusBadge status={r.status} /> },
+          { key: "act", header: "", render: (r) => r.status !== "PENDING" ? null : r.counterpartStaffId === myStaff ? (
+            <div className="row">
+              <Button size="sm" variant="primary" onClick={() => act(r.id, "accept", "Swap accepted")}>Accept</Button>
+              <Button size="sm" onClick={() => act(r.id, "decline", "Swap declined")}>Decline</Button>
+            </div>
+          ) : r.requesterStaffId === myStaff ? <Button size="sm" onClick={() => act(r.id, "cancel", "Swap withdrawn")}>Withdraw</Button> : null },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ biometric import
+
+interface ImportResult { imported: number; skipped: number; problems: string[] }
+
+/** Parses "employeeNo,day,checkIn,checkOut" lines (header optional) and posts them to the import adapter. */
+function BiometricImportButton({ onDone }: { onDone: () => void }) {
+  const toast = useToast();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [result, setResult] = useState<ImportResult | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [busy, setBusy] = useState(false);
+  const rows = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !/^employee/i.test(l)).map((l) => {
+    const [employeeNo, day, checkIn, checkOut] = l.split(/[,;\t]/).map((x) => x.trim());
+    return { employeeNo, day, checkIn: checkIn || undefined, checkOut: checkOut || undefined };
+  });
+  const run = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await post<ImportResult>("/api/v1/attendance/staff/import", { rows });
+      setResult(r);
+      toast("success", `Imported ${r.imported} row(s)`);
+      onDone();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <Button onClick={() => { setOpen(true); setResult(null); setError(null); }}>Import punches</Button>
+      <Dialog title="Import biometric punches" open={open} onClose={() => setOpen(false)} wide footer={<>
+        <Button onClick={() => setOpen(false)}>Close</Button>
+        <Button variant="primary" loading={busy} disabled={rows.length === 0} onClick={run}>Import {rows.length} row(s)</Button>
+      </>}>
+        <p>Paste rows exported from the attendance device as <code>employeeNo,day,checkIn,checkOut</code> (day as YYYY-MM-DD, times as HH:MM), up to 5000 rows. Rows that cannot be matched are reported, not guessed.</p>
+        <textarea className="textarea" rows={10} aria-label="Punch rows" value={text} onChange={(e) => setText(e.target.value)}
+          placeholder="EMP00015,2026-11-27,09:02,17:05" style={{ fontFamily: "monospace" }} />
+        <ErrorBox error={error} />
+        {result && (
+          <div className="alert alert-info">
+            Imported {result.imported}, skipped {result.skipped}.
+            {result.problems.length > 0 && <ul>{result.problems.slice(0, 20).map((p, i) => <li key={i}>{p}</li>)}</ul>}
+          </div>
+        )}
+      </Dialog>
     </>
   );
 }

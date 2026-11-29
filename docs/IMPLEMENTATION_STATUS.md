@@ -4,7 +4,7 @@ Requirement → code → test matrix for [PLAN.md](../PLAN.md). Status values: *
 server-side permissions and tests), **Partial**, **Simulated** (demo adapter, clearly labelled), **Not started**.
 Updated at the end of each phase. Nothing here is claimed complete without a passing test.
 
-_Last updated: Phase 2 (2026-11-29). `./mvnw test`: 47 tests, 0 failures, 0 skipped, against local PostgreSQL 18 (`campus_test`)._
+_Last updated: Phase 2 complete (2026-11-29). Backend 55 tests and browser 16 tests pass; see Test evidence._
 
 ## Phase 0 — foundation
 
@@ -20,7 +20,7 @@ _Last updated: Phase 2 (2026-11-29). `./mvnw test`: 47 tests, 0 failures, 0 skip
 | Health endpoint, management locked down | Done | `application.yml` | `/management/health` UP; others 401 |
 | UI shell: responsive layout, design tokens, light/dark themes | Done | `frontend/src/styles`, `app/Layout.tsx` | Manual; Playwright pending |
 | Test scaffolding (JUnit + real PostgreSQL, Vitest) | Done | `IntegrationTestBase`, `format.test.ts` | `mvnw test`, `npm test` |
-| Playwright config and specs | Not started | — | Planned with Phase 2 |
+| Playwright config and specs | Done (Chromium + phone viewport); Firefox/WebKit smoke projects configured, browsers not installed locally | `frontend/playwright.config.ts`, `frontend/tests/e2e/*` | Runs against the packaged JAR; see Test evidence |
 | JMeter plans | Not started | — | Planned in Phase 6 |
 | Production safety guard (no demo seed, mock payments, dev password) | Done | `ProductionSafetyGuard` | Unit test pending |
 
@@ -63,14 +63,14 @@ _Last updated: Phase 2 (2026-11-29). `./mvnw test`: 47 tests, 0 failures, 0 skip
 |---|---|---|---|
 | Admissions: draft → submitted → review → documents → accept/reject/waitlist → offer → enrolled; returned and withdrawn; public apply/status/offer acceptance | Done | `admissions/*`, `V5` | `Phase2WorkflowTest.admissionRunsEndToEnd…`; Admissions list/detail screens |
 | Enrolment is transactional; identifiers unique by constraint; invitation sent | Done | `AdmissionService.enroll`, `SequenceService` | same test (second enrol refused, one student row, invitation email) |
-| Students: profiles, guardians with consent flags, enrolment history, section/status changes, promotion preview/apply | Done | `students/*` | `guardiansSeeOnlyLinkedStudents…`; Students, student detail, My record, My children screens |
-| Adviser allocation (one active per student, history kept) | Partial | `AdviserService`, `AdviserController`, `V9` | Student detail → Adviser; My advisees screen. No dedicated test yet |
-| Staff/HR: records, qualifications, transfers (effective-dated), workload, onboarding and exit clearance, recruitment pipeline | Partial | `staff/*` | Staff, staff detail, Recruitment, Clearance tasks screens. No dedicated test yet |
+| Students: profiles, guardians with consent flags, enrolment history, section/status changes, promotion preview/apply | Done | `students/*` | `guardiansSeeOnlyLinkedStudents…`, `promotionIsPreviewableAndRunsOnlyOncePerTerm`; Students, student detail, My record, My children screens |
+| Adviser allocation (one active per student, history kept) | Done | `AdviserService`, `AdviserController`, `V9` | `Phase2ManagementTest.advisersAreAssigned…`; student detail → Adviser; My advisees |
+| Staff/HR: records, qualifications, transfers (effective-dated), workload, onboarding and exit clearance, recruitment pipeline | Done (recruitment pipeline has no dedicated test) | `staff/*` | `staffLifecycleFromOnboardingThroughTransferToExit`; Staff, staff detail, Recruitment, Clearance tasks screens |
 | Subjects and class allocations with workload checks | Done | `academics/*` | Subjects, Class allocations screens |
-| Timetable versions, conflict detection (faculty/room), publish generates sessions; cancellation, reschedule, extra classes, swaps | Partial | `timetable/*`, `V6` | Timetables grid editor, My classes. Swap/reschedule UI not built yet (API only) |
+| Timetable versions, conflict detection (faculty/room), publish generates sessions; cancellation, reschedule, extra classes, swaps | Done | `timetable/*`, `V6` | `timetableDraftRefusesFacultyClashes…`, `rescheduleMovesAClass…`, `teachersSwapClasses…`, `facultyMayAddAnExtraClass…`; timetable editor, class change actions on the session page, Class swaps screen |
 | Attendance: assigned teacher/substitute marks; roster effective on session date; lock window; corrections with reason and approval; original value kept | Done | `attendance/*` | `onlyTheAssignedTeacherMarks…`, `lockedAttendanceChanges…`; attendance sheet, corrections screens |
 | Attendance percentages: cancelled never counted, excused-in-denominator policy, shortage alerts | Done | `AttendanceService` | `frequentlyAbsentStudentFallsBelowTheMinimum`; student attendance view |
-| Staff daily attendance, biometric import adapter | Partial | `StaffAttendanceService` | Staff attendance screen (import is API only) |
+| Staff daily attendance, biometric import adapter | Done | `StaffAttendanceService` | `biometricImportRecordsKnownStaff…`; Staff attendance screen with paste-in import |
 | Leave: types, balances, half days, approval via engine, cancellation re-evaluates coverage | Done | `leave/LeaveService`, `LeaveApprovalHandlers`, `V7` | My leave, leave detail screens |
 | Coverage: affected sessions found, eligible substitute recommendations, offer → acknowledge/decline/expire, HOD override with reason, elective leave needs coverage, emergency may be uncovered | Done | `leave/CoverageService`, `StaffAvailability` | `absentFacultyClassesAreCovered…`, `declinedSubstituteOfferReturns…`; coverage board, substitute picker, Substitutions screens |
 | Appointments: availability (timezone, slot, buffer, daily cap, validity), holidays and blocks, slot search | Done | `appointments/AppointmentService`, `V8`, `V10` | `AppointmentTest`; Book, Manage calendar screens |
@@ -80,9 +80,9 @@ _Last updated: Phase 2 (2026-11-29). `./mvnw test`: 47 tests, 0 failures, 0 skip
 | Assistants manage only delegated calendars (APPOINTMENTS scope), audited on behalf of host | Done | same + `DelegationService` | `assistantManagesOnlyDelegatedCalendars` |
 | Private purpose/notes/attachments; host-only notes; action items | Done | same, `AppointmentJobs` (file policy) | `hostOnlyNotesAreHiddenFromParticipants`; appointment detail screen |
 | Phase 2 synthetic demo data | Done (code) | `demo/PeopleSeed` | Loaded by every test context and the demo profile |
-| Playwright specs for Phase 2 | Not started | — | — |
+| Browser tests for Phase 1–2 flows | Done | `tests/e2e/auth.spec.ts`, `roles.spec.ts`, `workflows.spec.ts` | Login/recovery, role restrictions, approvals, admissions, attendance, leave + substitute, appointments |
 
-Phase 2 remaining scope: dedicated tests for staff/HR, adviser assignment, timetable conflicts and promotion; UI for session
+Phase 2 remaining scope: dedicated test for the recruitment pipeline; Firefox/WebKit browser runs (install with `npm run e2e:install`). OpenAPI contract is exported to `contracts/openapi/openapi.json`.
 swaps/reschedules/extra classes and biometric import; Playwright specs; OpenAPI export into `contracts/openapi/`.
 
 ## Phases 3–7
@@ -101,3 +101,6 @@ swaps/reschedules/extra classes and biometric import; Playwright specs; OpenAPI 
 |---|---|---|
 | 2026-11-29 | `cd backend && ./mvnw test` | 47 run, 0 failed, 0 skipped (Auth 9, UserAdministration 7, ApprovalEngine 15, Appointment 9, Phase2Workflow 7) |
 | 2026-11-29 | `cd frontend && npm run typecheck && npm run lint && npm test && npm run build` | Pass (3 unit tests) |
+| 2026-11-29 | `cd backend && ./mvnw test` (after Phase2ManagementTest) | 55 run, 0 failed, 0 skipped |
+| 2026-11-29 | `node scripts/build/build.mjs --skip-tests` then `cd frontend && npx playwright test --project=chromium --project=mobile` | 16 passed, 1 skipped (attendance: no class awaiting attendance on a Sunday), against the packaged JAR with the demo profile |
+| 2026-11-29 | `node scripts/build/export-openapi.mjs` | `contracts/openapi/openapi.json`: OpenAPI 3.1, 173 paths |

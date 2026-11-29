@@ -170,7 +170,8 @@ function SubstituteDialog({ coverage, defaultNotes, onClose, onDone }: { coverag
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const list = useQuery({ queryKey: ["candidates", coverage.id, wide], queryFn: () => get<Candidate[]>(`/api/v1/coverage/${coverage.id}/candidates`, { includeOtherDepartments: wide }) });
-  const needsOverride = choice && (!choice.subjectMatch || !choice.eligible);
+  // Same rule as the server: only candidates outside the eligible pool (other department, never taught the subject) need an override.
+  const needsOverride = !!choice && !choice.eligible;
   return (
     <Dialog title={`Substitute for ${fmtDate(coverage.sessionDate)} ${coverage.slotName}`} open onClose={onClose} wide footer={<>
       <Button onClick={onClose}>Close</Button>

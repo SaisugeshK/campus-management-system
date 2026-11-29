@@ -12,7 +12,7 @@ import { CollegePage, DepartmentsPage, CalendarPage, ProgramsPage, RoomsPage } f
 import { ProfilePage } from "../features/profile/ProfilePage";
 import { SearchPage } from "../features/misc/SearchPage";
 import { AppointmentDetailPage, AppointmentsPage, BookAppointmentPage, ManageCalendarPage } from "../features/appointments/AppointmentPages";
-import { AttendanceSheetPage, MyAttendancePage, MyCorrectionsPage, MySchedulePage, OfferingsPage, StaffAttendancePage, SubjectsPage, TimetablePage } from "../features/teaching/TeachingPages";
+import { AttendanceSheetPage, MyAttendancePage, MyCorrectionsPage, MySchedulePage, OfferingsPage, StaffAttendancePage, SubjectsPage, SwapsPage, TimetablePage } from "../features/teaching/TeachingPages";
 import { CoverageBoardPage, LeaveDetailPage, MyLeavePage, MySubstitutionsPage } from "../features/leave/LeavePages";
 import {
   AdmissionDetailPage, AdmissionsPage, AdviseesPage, ClearanceTasksPage, MyChildrenPage, MyStaffRecordPage, MyStudentRecordPage,
@@ -57,6 +57,7 @@ export const routes: RouteObject[] = [
   { path: "academics/offerings", element: <OfferingsPage /> },
   { path: "timetables", element: <TimetablePage /> },
   { path: "classes", element: <MySchedulePage /> },
+  { path: "timetable/swaps", element: <SwapsPage /> },
   { path: "attendance/sessions/:id", element: <AttendanceSheetPage /> },
   { path: "attendance/corrections", element: <MyCorrectionsPage /> },
   { path: "attendance/me", element: <MyAttendancePage /> },

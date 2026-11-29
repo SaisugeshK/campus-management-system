@@ -17,10 +17,13 @@ public interface StaffRepository extends JpaRepository<Staff, UUID> {
 
     List<Staff> findByIdIn(Collection<UUID> ids);
 
-    @Query("select s from Staff s where s.departmentId = :dept and s.staffType = 'TEACHING' and s.status = 'ACTIVE' order by s.fullName")
+    /** Active teaching staff who can sign in (substitutes must be able to acknowledge an offer). */
+    @Query("select s from Staff s where s.departmentId = :dept and s.staffType = 'TEACHING' and s.status = 'ACTIVE'"
+            + " and exists (select 1 from User u where u.id = s.userId and u.status = com.college.identity.domain.User.Status.ACTIVE) order by s.fullName")
     List<Staff> findActiveTeachingInDepartment(@Param("dept") UUID dept);
 
-    @Query("select s from Staff s where s.staffType = 'TEACHING' and s.status = 'ACTIVE' order by s.fullName")
+    @Query("select s from Staff s where s.staffType = 'TEACHING' and s.status = 'ACTIVE'"
+            + " and exists (select 1 from User u where u.id = s.userId and u.status = com.college.identity.domain.User.Status.ACTIVE) order by s.fullName")
     List<Staff> findActiveTeaching();
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
