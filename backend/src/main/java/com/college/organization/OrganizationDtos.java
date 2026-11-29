@@ -86,10 +86,15 @@ public final class OrganizationDtos {
     }
 
     public record BatchView(UUID id, UUID programId, String name, int startYear, int endYear, int currentTermNo,
-                            String status, Long version) {
+                            String status, Long version, String label) {
         static BatchView of(Batch b) {
             return new BatchView(b.getId(), b.getProgramId(), b.getName(), b.getStartYear(), b.getEndYear(),
-                    b.getCurrentTermNo(), b.getStatus(), b.getVersion());
+                    b.getCurrentTermNo(), b.getStatus(), b.getVersion(), null);
+        }
+
+        /** Same batch with a readable label such as "BTECH-CSE 2025-2029". */
+        public BatchView withLabel(String l) {
+            return new BatchView(id, programId, name, startYear, endYear, currentTermNo, status, version, l);
         }
     }
 

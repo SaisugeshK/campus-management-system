@@ -1,5 +1,6 @@
 // Sidebar navigation. Items are shown when the user holds any listed permission or role; the server still enforces access.
 import {
+  Award, BadgeIndianRupee, CreditCard, FileCheck2, FileSpreadsheet, GraduationCap as Grad, Library, NotebookPen, Ticket,
   Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
   ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
   LayoutDashboard, Layers, ListChecks, Mail, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
@@ -44,6 +45,30 @@ export const NAV: NavSection[] = [
       { label: "Appointments", to: "/appointments", icon: CalendarClock, perm: ["appointments.book", "appointments.host"] },
       { label: "Manage calendar", to: "/appointments/calendar", icon: CalendarCheck, perm: ["appointments.host"] },
       { label: "Attendance corrections", to: "/attendance/corrections", icon: FileClock, perm: ["attendance.mark"] },
+    ],
+  },
+  {
+    title: "Learning",
+    items: [
+      { label: "My courses", to: "/courses", icon: Library, link: "staffId" },
+      { label: "My courses", to: "/courses", icon: Library, link: "studentId" },
+      { label: "Registration", to: "/registration", icon: NotebookPen, link: "studentId" },
+      { label: "Hall tickets", to: "/hall-tickets", icon: Ticket, link: "studentId" },
+      { label: "My results", to: "/results", icon: Grad, link: "studentId" },
+      { label: "Marks", to: "/marks", icon: FileSpreadsheet, perm: ["marks.enter", "marks.moderate"] },
+      { label: "Registrations", to: "/registrations", icon: NotebookPen, link: "staffId" },
+      { label: "Exams", to: "/exams", icon: FileCheck2, perm: ["exams.manage", "marks.publish"] },
+      { label: "Curricula", to: "/curricula", icon: ScrollText, perm: ["curriculum.view", "curriculum.propose", "curriculum.approve"] },
+    ],
+  },
+  {
+    title: "Finance",
+    items: [
+      { label: "My fees", to: "/fees/me", icon: BadgeIndianRupee, link: "studentId" },
+      { label: "Scholarships", to: "/scholarships", icon: Award, link: "studentId" },
+      { label: "Fees", to: "/fees", icon: BadgeIndianRupee, perm: ["fees.manage"] },
+      { label: "Payments", to: "/payments", icon: CreditCard, perm: ["fees.manage", "finance.reconcile"] },
+      { label: "Scholarships", to: "/scholarships", icon: Award, perm: ["scholarships.review"] },
     ],
   },
   {

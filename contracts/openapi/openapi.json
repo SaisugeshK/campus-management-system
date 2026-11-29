@@ -484,6 +484,47 @@
         }
       }
     },
+    "/api/v1/scholarships/schemes/{id}": {
+      "put": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "updateScheme",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemeView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/roles/{id}/permissions": {
       "put": {
         "tags": [
@@ -598,6 +639,47 @@
         }
       }
     },
+    "/api/v1/registrations/windows/{id}": {
+      "put": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "updateWindow",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WindowInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WindowView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/offerings/{id}": {
       "put": {
         "tags": [
@@ -635,6 +717,202 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/materials/{id}": {
+      "put": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "updateMaterial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "deleteMaterial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/v1/marks/papers/{paperId}": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "sheet",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSheet"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "save",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarksInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/lesson-plans/{id}": {
+      "put": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "updateLesson",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonPlanInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonPlanView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "deleteLesson",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -791,6 +1069,135 @@
         }
       }
     },
+    "/api/v1/fees/heads/{id}": {
+      "put": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "updateHead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeeHeadInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeeHeadView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/papers/{paperId}": {
+      "put": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "schedulePaper",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaperScheduleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "removePaper",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/departments/{id}": {
       "put": {
         "tags": [
@@ -825,6 +1232,164 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/DepartmentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula/{id}": {
+      "get": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "get_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "update_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula/{id}/subjects/{csId}": {
+      "put": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "updateSubject_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "csId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "removeSubject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "csId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
                 }
               }
             }
@@ -1167,6 +1732,76 @@
         }
       }
     },
+    "/api/v1/assignments/{id}": {
+      "get": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "assignment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "updateAssignment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/approvals/templates/{id}": {
       "put": {
         "tags": [
@@ -1317,7 +1952,7 @@
         "tags": [
           "admission-controller"
         ],
-        "operationId": "get_5",
+        "operationId": "get_6",
         "parameters": [
           {
             "name": "id",
@@ -1346,7 +1981,7 @@
         "tags": [
           "admission-controller"
         ],
-        "operationId": "update_4",
+        "operationId": "update_5",
         "parameters": [
           {
             "name": "id",
@@ -1706,6 +2341,47 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{id}/grade": {
+      "post": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "grade",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionView"
                 }
               }
             }
@@ -2711,6 +3387,322 @@
         }
       }
     },
+    "/api/v1/scholarships/schemes": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "schemes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SchemeView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "createScheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemeView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scholarships/applications": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "applications",
+        "parameters": [
+          {
+            "name": "schemeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "apply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scholarships/applications/{id}/withdraw": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "withdraw",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scholarships/applications/{id}/reject": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scholarships/applications/{id}/recommend": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "recommend",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/revaluations/{id}/decision": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "decide",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevaluationDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevaluationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/results/{resultId}/revaluation": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "requestRevaluation",
+        "parameters": [
+          {
+            "name": "resultId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevaluationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevaluationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/requests": {
       "get": {
         "tags": [
@@ -2872,7 +3864,7 @@
         "tags": [
           "approval-controller"
         ],
-        "operationId": "decide",
+        "operationId": "decide_1",
         "parameters": [
           {
             "name": "id",
@@ -2990,12 +3982,195 @@
         }
       }
     },
+    "/api/v1/registrations/windows": {
+      "get": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "windows",
+        "parameters": [
+          {
+            "name": "termId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WindowView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "createWindow",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WindowInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WindowView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/students/{studentId}/decision": {
+      "post": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "decide_2",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRegistration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/me/submit": {
+      "post": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "submit_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRegistration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/me/subjects": {
+      "post": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "select",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRegistration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/refunds": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "refund",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefundView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/public/admissions": {
       "post": {
         "tags": [
           "admission-controller"
         ],
-        "operationId": "apply",
+        "operationId": "apply_1",
         "requestBody": {
           "content": {
             "application/json": {
@@ -3073,6 +4248,216 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/OfferView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/webhooks/{provider}": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "callback",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/sandbox/{ref}/complete": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "sandboxComplete",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxCompleteInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/reconciliation": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "reconciliation",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reconciliation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "reconcile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reconciliation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/offline": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "offline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfflinePaymentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/initiate": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "initiate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitiateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitiateResult"
                 }
               }
             }
@@ -3193,6 +4578,249 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/materials": {
+      "post": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "createMaterial",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/marks/papers/{paperId}/submit": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "submit_2",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/marks/papers/{paperId}/revisions": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "revise_2",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevisionView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/marks/papers/{paperId}/moderate": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "moderate",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/lesson-plans": {
+      "get": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "lessonPlan",
+        "parameters": [
+          {
+            "name": "offeringId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonPlanProgress"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "addLesson",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonPlanInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonPlanView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/lesson-plans/{id}/status": {
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "complete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonPlanView"
+                }
+              }
+            }
           }
         }
       }
@@ -3473,6 +5101,661 @@
         }
       }
     },
+    "/api/v1/fees/plans": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "plans",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "createPlan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/plans/{id}/items": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "addItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanItemInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/plans/{id}/generate": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "generate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/plans/{id}/activate": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "activate_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/obligations": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "charge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChargeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObligationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/obligations/{id}/waive": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "waive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObligationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/obligations/{id}/cancel": {
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "cancel_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObligationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/heads": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "heads",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FeeHeadView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "createHead",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeeHeadInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeeHeadView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "list_1",
+        "parameters": [
+          {
+            "name": "termId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExamSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "create_4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExamInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/schedule": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "schedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/publish": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "publish_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/papers/generate": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "generate_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/open-marks": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "openMarks",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/hall-tickets": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "hallTickets",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/eligibility/{eligibilityId}/override": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "override",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "eligibilityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverrideInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/eligibility/freeze": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "freeze",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/close": {
+      "post": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/departments": {
       "get": {
         "tags": [
@@ -3599,6 +5882,212 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/DelegationView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula": {
+      "get": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "list_2",
+        "parameters": [
+          {
+            "name": "programId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VersionSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "create_5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewVersionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula/{id}/submit": {
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "submit_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula/{id}/subjects": {
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "addSubject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula/{id}/retire": {
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "retire",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curricula/{id}/batches": {
+      "post": {
+        "tags": [
+          "curriculum-controller"
+        ],
+        "operationId": "mapBatch",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MapBatchInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetail"
                 }
               }
             }
@@ -4518,7 +7007,7 @@
         "tags": [
           "attendance-controller"
         ],
-        "operationId": "sheet",
+        "operationId": "sheet_1",
         "parameters": [
           {
             "name": "id",
@@ -4547,7 +7036,7 @@
         "tags": [
           "attendance-controller"
         ],
-        "operationId": "submit_1",
+        "operationId": "submit_4",
         "parameters": [
           {
             "name": "id",
@@ -4606,6 +7095,139 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/CorrectionView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assignments": {
+      "post": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "createAssignment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assignments/{id}/submission": {
+      "post": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "submit_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assignments/{id}/publish": {
+      "post": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "publish_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assignments/{id}/close": {
+      "post": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "close_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentView"
                 }
               }
             }
@@ -4711,7 +7333,7 @@
         "tags": [
           "appointment-controller"
         ],
-        "operationId": "list_1",
+        "operationId": "list_3",
         "parameters": [
           {
             "name": "from",
@@ -4996,7 +7618,7 @@
         "tags": [
           "appointment-controller"
         ],
-        "operationId": "decide_1",
+        "operationId": "decide_3",
         "parameters": [
           {
             "name": "id",
@@ -5037,7 +7659,7 @@
         "tags": [
           "appointment-controller"
         ],
-        "operationId": "cancel_3",
+        "operationId": "cancel_4",
         "parameters": [
           {
             "name": "id",
@@ -5324,7 +7946,7 @@
         "tags": [
           "admission-controller"
         ],
-        "operationId": "create_4",
+        "operationId": "create_6",
         "parameters": [
           {
             "name": "submit",
@@ -5365,7 +7987,7 @@
         "tags": [
           "admission-controller"
         ],
-        "operationId": "withdraw",
+        "operationId": "withdraw_1",
         "parameters": [
           {
             "name": "id",
@@ -5406,7 +8028,7 @@
         "tags": [
           "admission-controller"
         ],
-        "operationId": "submit_2",
+        "operationId": "submit_6",
         "parameters": [
           {
             "name": "id",
@@ -5622,7 +8244,7 @@
         "tags": [
           "admission-controller"
         ],
-        "operationId": "decide_2",
+        "operationId": "decide_4",
         "parameters": [
           {
             "name": "id",
@@ -5705,7 +8327,7 @@
         "tags": [
           "timetable-controller"
         ],
-        "operationId": "get_6",
+        "operationId": "get_7",
         "parameters": [
           {
             "name": "id",
@@ -6045,7 +8667,7 @@
         "tags": [
           "settings-controller"
         ],
-        "operationId": "list_2",
+        "operationId": "list_4",
         "responses": {
           "200": {
             "description": "OK",
@@ -6252,6 +8874,90 @@
         }
       }
     },
+    "/api/v1/revaluations": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "revaluations",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RevaluationView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/results/students/{studentId}": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "studentResults",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResults"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/results/me": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "myResults",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResults"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/requests/types": {
       "get": {
         "tags": [
@@ -6268,6 +8974,191 @@
                   "items": {
                     "type": "string"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/students/{studentId}": {
+      "get": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "forStudent",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "termId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRegistration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/progress": {
+      "get": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "myProgress",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DegreeProgress"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/progress/{studentId}": {
+      "get": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "progress",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DegreeProgress"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/pending": {
+      "get": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "pending",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PendingStudent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/me": {
+      "get": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "mine_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRegistration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/receipts/{id}": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "receipt",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceiptView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/public/info": {
+      "get": {
+        "tags": [
+          "public-info-controller"
+        ],
+        "operationId": "info",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicInfo"
                 }
               }
             }
@@ -6322,6 +9213,118 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/OfferView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "search_6",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/{id}": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "payment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/sandbox/{ref}": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "sandbox",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxCheckout"
                 }
               }
             }
@@ -6404,12 +9407,35 @@
         }
       }
     },
+    "/api/v1/marks/papers": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "myPapers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaperView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/leave/mine": {
       "get": {
         "tags": [
           "leave-controller"
         ],
-        "operationId": "mine_1",
+        "operationId": "mine_2",
         "responses": {
           "200": {
             "description": "OK",
@@ -6453,6 +9479,29 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/BalanceView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hall-tickets/me": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "myHallTickets",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HallTicketView"
                   }
                 }
               }
@@ -6548,6 +9597,303 @@
                 "schema": {
                   "type": "string",
                   "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/students/{studentId}": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "account",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/plans/{id}": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "plan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/me": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "myAccount",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/dues": {
+      "get": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "dues",
+        "parameters": [
+          {
+            "name": "overdueOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DueRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/stats": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "stats",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaperStats"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/revisions": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "revisions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RevisionView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/{id}/eligibility": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "eligibility",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "paperId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exceptionsOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EligibilityRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exams/grade-rules": {
+      "get": {
+        "tags": [
+          "exam-controller"
+        ],
+        "operationId": "gradeRules",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GradeRuleView"
+                  }
                 }
               }
             }
@@ -6751,6 +10097,60 @@
         }
       }
     },
+    "/api/v1/courses": {
+      "get": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "courses",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseCard"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courses/{offeringId}": {
+      "get": {
+        "tags": [
+          "learning-controller"
+        ],
+        "operationId": "course",
+        "parameters": [
+          {
+            "name": "offeringId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/me": {
       "get": {
         "tags": [
@@ -6839,7 +10239,7 @@
         "tags": [
           "audit-controller"
         ],
-        "operationId": "search_6",
+        "operationId": "search_7",
         "parameters": [
           {
             "name": "entityType",
@@ -6986,7 +10386,7 @@
         "tags": [
           "attendance-controller"
         ],
-        "operationId": "pending",
+        "operationId": "pending_1",
         "responses": {
           "200": {
             "description": "OK",
@@ -7086,7 +10486,7 @@
         "tags": [
           "appointment-controller"
         ],
-        "operationId": "get_7",
+        "operationId": "get_8",
         "parameters": [
           {
             "name": "id",
@@ -7356,6 +10756,77 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/StaffDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrations/me/subjects/{subjectId}": {
+      "delete": {
+        "tags": [
+          "registration-controller"
+        ],
+        "operationId": "unselect",
+        "parameters": [
+          {
+            "name": "subjectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRegistration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fees/plans/{id}/items/{itemId}": {
+      "delete": {
+        "tags": [
+          "finance-controller"
+        ],
+        "operationId": "removeItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
                 }
               }
             }
@@ -8468,6 +11939,120 @@
           }
         }
       },
+      "SchemeInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "academicYearId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "awardType": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "FIXED|PERCENT"
+          },
+          "awardValue": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "opensOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "closesOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "pattern": "OPEN|CLOSED"
+          }
+        },
+        "required": [
+          "academicYearId",
+          "awardType",
+          "awardValue",
+          "closesOn",
+          "name",
+          "opensOn"
+        ]
+      },
+      "SchemeView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "academicYearId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academicYear": {
+            "type": "string"
+          },
+          "awardType": {
+            "type": "string"
+          },
+          "awardValue": {
+            "type": "number"
+          },
+          "opensOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "closesOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "awarded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "applications": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string"
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "myApplicationStatus": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "RoleView": {
         "type": "object",
         "properties": {
@@ -8800,6 +12385,89 @@
           }
         }
       },
+      "WindowInput": {
+        "type": "object",
+        "properties": {
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "batchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opensAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closesAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "minCredits": {
+            "type": "number",
+            "maximum": 60,
+            "minimum": 0
+          },
+          "maxCredits": {
+            "type": "number",
+            "maximum": 60,
+            "minimum": 0
+          }
+        },
+        "required": [
+          "batchId",
+          "closesAt",
+          "maxCredits",
+          "minCredits",
+          "opensAt",
+          "termId"
+        ]
+      },
+      "WindowView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termName": {
+            "type": "string"
+          },
+          "batchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "batchName": {
+            "type": "string"
+          },
+          "opensAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closesAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "minCredits": {
+            "type": "number"
+          },
+          "maxCredits": {
+            "type": "number"
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "OfferingRequest": {
         "type": "object",
         "properties": {
@@ -8884,6 +12552,359 @@
             "type": "boolean"
           },
           "status": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "MaterialInput": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "NOTE|SLIDES|LINK|VIDEO|READING"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0,
+            "pattern": "^$|https?://.+"
+          },
+          "unitNo": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 20,
+            "minimum": 1
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "visibleFrom": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "kind",
+          "offeringId",
+          "title"
+        ]
+      },
+      "MaterialView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "unitNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "visibleFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "MarkInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "marks": {
+            "type": "number",
+            "minimum": 0
+          },
+          "absent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "studentId"
+        ]
+      },
+      "MarksInput": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarkInput"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      },
+      "MarkRow": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "marks": {
+            "type": "number"
+          },
+          "absent": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MarkSheet": {
+        "type": "object",
+        "properties": {
+          "paper": {
+            "$ref": "#/components/schemas/PaperView"
+          },
+          "examName": {
+            "type": "string"
+          },
+          "examStatus": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarkRow"
+            }
+          },
+          "canEnter": {
+            "type": "boolean"
+          },
+          "canSubmit": {
+            "type": "boolean"
+          },
+          "canModerate": {
+            "type": "boolean"
+          },
+          "published": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PaperView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "examId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "subjectName": {
+            "type": "string"
+          },
+          "sectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sectionName": {
+            "type": "string"
+          },
+          "teacherName": {
+            "type": "string"
+          },
+          "examDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time-local"
+          },
+          "durationMin": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roomId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "roomCode": {
+            "type": "string"
+          },
+          "maxMarks": {
+            "type": "number"
+          },
+          "credits": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "eligible": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notEligible": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "marked": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "moderationNote": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "LessonPlanInput": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitNo": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 20,
+            "minimum": 1
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          },
+          "plannedDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "hours": {
+            "type": "number",
+            "maximum": 20,
+            "minimum": 0.5
+          },
+          "outcomeCodes": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "offeringId",
+          "topic"
+        ]
+      },
+      "LessonPlanView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "plannedDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "outcomeCodes": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "completedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
             "type": "string"
           },
           "version": {
@@ -9196,6 +13217,169 @@
           }
         }
       },
+      "FeeHeadInput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 0,
+            "pattern": "[A-Z0-9_]+"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 0
+          },
+          "refundable": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ]
+      },
+      "FeeHeadView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "refundable": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PaperScheduleInput": {
+        "type": "object",
+        "properties": {
+          "examDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time-local"
+          },
+          "durationMin": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 600,
+            "minimum": 15
+          },
+          "roomId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxMarks": {
+            "type": "number",
+            "maximum": 1000,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "durationMin",
+          "examDate",
+          "maxMarks",
+          "startTime"
+        ]
+      },
+      "ExamDetail": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/ExamSummary"
+          },
+          "gradeRule": {
+            "type": "string"
+          },
+          "revaluationDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaperView"
+            }
+          },
+          "hallTickets": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ticketsWithheld": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allowedActions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ExamSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "examType": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "minAttendance": {
+            "type": "number"
+          },
+          "countsForCredits": {
+            "type": "boolean"
+          },
+          "papers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "papersModerated": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "DepartmentRequest": {
         "type": "object",
         "properties": {
@@ -9254,6 +13438,157 @@
             "format": "int64"
           }
         }
+      },
+      "VersionUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "effectiveFromYear": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2100,
+            "minimum": 2000
+          },
+          "minCredits": {
+            "type": "number",
+            "maximum": 400,
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "title",
+          "version"
+        ]
+      },
+      "VersionSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "programId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "programCode": {
+            "type": "string"
+          },
+          "versionNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "effectiveFromYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCredits": {
+            "type": "number"
+          },
+          "subjects": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "batches": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "OutcomeInput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "code",
+          "description"
+        ]
+      },
+      "SubjectInput": {
+        "type": "object",
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termNo": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 12,
+            "minimum": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "CORE|ELECTIVE|LAB|PROJECT"
+          },
+          "credits": {
+            "type": "number",
+            "maximum": 40,
+            "minimum": 0
+          },
+          "electiveGroup": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "prerequisiteIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutcomeInput"
+            }
+          }
+        },
+        "required": [
+          "category",
+          "credits",
+          "subjectId",
+          "termNo"
+        ]
       },
       "CollegeUpdate": {
         "type": "object",
@@ -9731,6 +14066,9 @@
           "version": {
             "type": "integer",
             "format": "int64"
+          },
+          "label": {
+            "type": "string"
           }
         }
       },
@@ -9786,6 +14124,44 @@
             "format": "int64"
           }
         }
+      },
+      "AssignmentInput": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 0
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lateUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "maxMarks": {
+            "type": "number",
+            "maximum": 1000,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "dueAt",
+          "maxMarks",
+          "offeringId",
+          "title"
+        ]
       },
       "StageInput": {
         "type": "object",
@@ -10434,6 +14810,79 @@
           "termId"
         ]
       },
+      "GradeInput": {
+        "type": "object",
+        "properties": {
+          "marks": {
+            "type": "number",
+            "minimum": 0
+          },
+          "feedback": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "GRADED|RETURNED"
+          }
+        },
+        "required": [
+          "marks",
+          "status"
+        ]
+      },
+      "SubmissionView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "textAnswer": {
+            "type": "string"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "late": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "marks": {
+            "type": "number"
+          },
+          "feedback": {
+            "type": "string"
+          },
+          "gradedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "StatusChange": {
         "type": "object",
         "properties": {
@@ -11015,6 +15464,194 @@
           "slotId"
         ]
       },
+      "ApplyInput": {
+        "type": "object",
+        "properties": {
+          "schemeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "statement": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "schemeId",
+          "statement"
+        ]
+      },
+      "ApplicationView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "schemeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "schemeName": {
+            "type": "string"
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "recommendedAmount": {
+            "type": "number"
+          },
+          "awardedAmount": {
+            "type": "number"
+          },
+          "approvalRequestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decidedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "maxAward": {
+            "type": "number"
+          }
+        }
+      },
+      "ReasonInput": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "RecommendInput": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "maximum": 10000000,
+            "minimum": 0.01
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "RevaluationDecision": {
+        "type": "object",
+        "properties": {
+          "reviewedMarks": {
+            "type": "number",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        }
+      },
+      "RevaluationView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resultId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "paperId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "examName": {
+            "type": "string"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "currentMarks": {
+            "type": "number"
+          },
+          "maxMarks": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "reviewedMarks": {
+            "type": "number"
+          },
+          "decisionNote": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decidedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RevaluationInput": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
       "NewRequest": {
         "type": "object",
         "properties": {
@@ -11102,6 +15739,219 @@
           "comment"
         ]
       },
+      "DecisionInput": {
+        "type": "object",
+        "properties": {
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "APPROVE|RETURN"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "action",
+          "termId"
+        ]
+      },
+      "MyRegistration": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termName": {
+            "type": "string"
+          },
+          "termNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "curriculumId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "curriculumTitle": {
+            "type": "string"
+          },
+          "window": {
+            "$ref": "#/components/schemas/WindowView"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectOption"
+            }
+          },
+          "selectedCredits": {
+            "type": "number"
+          },
+          "overallStatus": {
+            "type": "string"
+          },
+          "decisionNote": {
+            "type": "string"
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Prerequisite": {
+        "type": "object",
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "satisfied": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SubjectOption": {
+        "type": "object",
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "credits": {
+            "type": "number"
+          },
+          "electiveGroup": {
+            "type": "string"
+          },
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "capacity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taken": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Prerequisite"
+            }
+          },
+          "prerequisitesMet": {
+            "type": "boolean"
+          },
+          "registrationStatus": {
+            "type": "string"
+          },
+          "registrationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "SelectInput": {
+        "type": "object",
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "subjectId"
+        ]
+      },
+      "RefundInput": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "amount",
+          "paymentId",
+          "reason"
+        ]
+      },
+      "RefundView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "paymentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "approvalRequestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "processedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "PublicStatus": {
         "type": "object",
         "properties": {
@@ -11179,9 +16029,264 @@
           }
         }
       },
-      "ReasonInput": {
+      "SandboxCompleteInput": {
         "type": "object",
         "properties": {
+          "outcome": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "SUCCESS|FAILURE"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "PaymentView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "providerRef": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "failureReason": {
+            "type": "string"
+          },
+          "referenceNote": {
+            "type": "string"
+          },
+          "receiptNo": {
+            "type": "string"
+          },
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sandbox": {
+            "type": "boolean"
+          },
+          "reconciled": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refunded": {
+            "type": "number"
+          }
+        }
+      },
+      "ReconcileInput": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "date"
+        ]
+      },
+      "ReconRow": {
+        "type": "object",
+        "properties": {
+          "providerRef": {
+            "type": "string"
+          },
+          "paymentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "paymentAmount": {
+            "type": "number"
+          },
+          "gatewayAmount": {
+            "type": "number"
+          },
+          "ledgerAmount": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "reconciled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Reconciliation": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "matched": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mismatched": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "collected": {
+            "type": "number"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReconRow"
+            }
+          }
+        }
+      },
+      "OfflinePaymentInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "obligationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 50,
+            "minItems": 0
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "CASH|CHEQUE|BANK_TRANSFER"
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8
+          }
+        },
+        "required": [
+          "amount",
+          "idempotencyKey",
+          "method",
+          "obligationIds",
+          "studentId"
+        ]
+      },
+      "InitiateInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "obligationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 50,
+            "minItems": 0
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "obligationIds",
+          "studentId"
+        ]
+      },
+      "InitiateResult": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "providerRef": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "checkoutPath": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RevisionInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "newMarks": {
+            "type": "number",
+            "minimum": 0
+          },
+          "absent": {
+            "type": "boolean"
+          },
           "reason": {
             "type": "string",
             "maxLength": 1000,
@@ -11189,7 +16294,126 @@
           }
         },
         "required": [
-          "reason"
+          "reason",
+          "studentId"
+        ]
+      },
+      "RevisionView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "paperId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "oldMarks": {
+            "type": "number"
+          },
+          "newMarks": {
+            "type": "number"
+          },
+          "newAbsent": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "approvalRequestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Adjustment": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "marks": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "marks",
+          "reason",
+          "studentId"
+        ]
+      },
+      "ModerationInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "APPROVE|RETURN"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          },
+          "adjustments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Adjustment"
+            }
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "CompleteInput": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "DONE|SKIPPED|PLANNED"
+          },
+          "completedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "status"
         ]
       },
       "FileView": {
@@ -11229,6 +16453,356 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "PlanInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "academicYearId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "programId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "batchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "[A-Z]{3}"
+          }
+        },
+        "required": [
+          "academicYearId",
+          "name"
+        ]
+      },
+      "PlanItemView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "feeHeadId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "feeHead": {
+            "type": "string"
+          },
+          "installmentNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "PlanView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "academicYearId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academicYear": {
+            "type": "string"
+          },
+          "programId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "programCode": {
+            "type": "string"
+          },
+          "batchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "batchName": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "students": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "obligations": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanItemView"
+            }
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PlanItemInput": {
+        "type": "object",
+        "properties": {
+          "feeHeadId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "installmentNo": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 12,
+            "minimum": 1
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "amount",
+          "dueDate",
+          "feeHeadId",
+          "installmentNo"
+        ]
+      },
+      "GenerateResult": {
+        "type": "object",
+        "properties": {
+          "students": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "alreadyExisting": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ChargeInput": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "feeHeadId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "amount",
+          "description",
+          "dueDate",
+          "feeHeadId",
+          "studentId"
+        ]
+      },
+      "ObligationView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "feeHead": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "paid": {
+            "type": "number"
+          },
+          "concession": {
+            "type": "number"
+          },
+          "outstanding": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "overdue": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "ExamInput": {
+        "type": "object",
+        "properties": {
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "examType": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "INTERNAL|SEMESTER|SUPPLEMENTARY"
+          },
+          "gradeRuleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minAttendance": {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0
+          },
+          "revaluationDays": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 60,
+            "minimum": 0
+          }
+        },
+        "required": [
+          "examType",
+          "name",
+          "termId"
+        ]
+      },
+      "GenerateInput": {
+        "type": "object",
+        "properties": {
+          "sectionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "maxMarks": {
+            "type": "number",
+            "maximum": 1000,
+            "minimum": 1
+          }
+        }
+      },
+      "OverrideInput": {
+        "type": "object",
+        "properties": {
+          "eligible": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "eligible",
+          "reason"
+        ]
+      },
+      "EligibilityRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "paperId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "attendancePercent": {
+            "type": "number"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "overridden": {
+            "type": "boolean"
+          },
+          "overrideReason": {
+            "type": "string"
           }
         }
       },
@@ -11313,6 +16887,61 @@
             "type": "boolean"
           }
         }
+      },
+      "NewVersionInput": {
+        "type": "object",
+        "properties": {
+          "programId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "effectiveFromYear": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2100,
+            "minimum": 2000
+          },
+          "minCredits": {
+            "type": "number",
+            "maximum": 400,
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "basedOnId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "programId",
+          "title"
+        ]
+      },
+      "MapBatchInput": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "batchId"
+        ]
       },
       "OfferRequest": {
         "type": "object",
@@ -11852,6 +17481,16 @@
           }
         }
       },
+      "SubmissionInput": {
+        "type": "object",
+        "properties": {
+          "textAnswer": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 0
+          }
+        }
+      },
       "BookingInput": {
         "type": "object",
         "properties": {
@@ -12158,19 +17797,6 @@
           "accept"
         ]
       },
-      "OutcomeInput": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "COMPLETED|NO_SHOW"
-          }
-        },
-        "required": [
-          "status"
-        ]
-      },
       "NoteInput": {
         "type": "object",
         "properties": {
@@ -12186,28 +17812,6 @@
         },
         "required": [
           "content"
-        ]
-      },
-      "DecisionInput": {
-        "type": "object",
-        "properties": {
-          "action": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "ACCEPT|REJECT"
-          },
-          "note": {
-            "type": "string",
-            "maxLength": 1000,
-            "minLength": 0
-          },
-          "scope": {
-            "type": "string",
-            "pattern": "SINGLE|SERIES"
-          }
-        },
-        "required": [
-          "action"
         ]
       },
       "CancelInput": {
@@ -12511,6 +18115,118 @@
           }
         }
       },
+      "ExamResult": {
+        "type": "object",
+        "properties": {
+          "examId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "examName": {
+            "type": "string"
+          },
+          "examType": {
+            "type": "string"
+          },
+          "termName": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sgpa": {
+            "type": "number"
+          },
+          "creditsEarned": {
+            "type": "number"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResultRow"
+            }
+          }
+        }
+      },
+      "ResultRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "paperId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "subjectName": {
+            "type": "string"
+          },
+          "marks": {
+            "type": "number"
+          },
+          "maxMarks": {
+            "type": "number"
+          },
+          "percent": {
+            "type": "number"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "gradePoint": {
+            "type": "number"
+          },
+          "credits": {
+            "type": "number"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "resultVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "canRequestRevaluation": {
+            "type": "boolean"
+          },
+          "revaluationStatus": {
+            "type": "string"
+          }
+        }
+      },
+      "StudentResults": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "exams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamResult"
+            }
+          }
+        }
+      },
       "PageResponseRequestSummary": {
         "type": "object",
         "properties": {
@@ -12535,6 +18251,215 @@
           "totalPages": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "Backlog": {
+        "type": "object",
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lastResult": {
+            "type": "string"
+          }
+        }
+      },
+      "CategoryProgress": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "required": {
+            "type": "number"
+          },
+          "earned": {
+            "type": "number"
+          }
+        }
+      },
+      "DegreeProgress": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "curriculumTitle": {
+            "type": "string"
+          },
+          "requiredCredits": {
+            "type": "number"
+          },
+          "earnedCredits": {
+            "type": "number"
+          },
+          "registeredCredits": {
+            "type": "number"
+          },
+          "percentComplete": {
+            "type": "number",
+            "format": "double"
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryProgress"
+            }
+          },
+          "backlogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Backlog"
+            }
+          },
+          "cgpa": {
+            "type": "number"
+          }
+        }
+      },
+      "PendingStudent": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "termId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termName": {
+            "type": "string"
+          },
+          "subjects": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "credits": {
+            "type": "number"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ReceiptLine": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      },
+      "ReceiptView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "receiptNo": {
+            "type": "string"
+          },
+          "paymentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "providerRef": {
+            "type": "string"
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceiptLine"
+            }
+          },
+          "collegeName": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PublicInfo": {
+        "type": "object",
+        "properties": {
+          "collegeName": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "demo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SandboxCheckout": {
+        "type": "object",
+        "properties": {
+          "providerRef": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "payerName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
           }
         }
       },
@@ -12594,6 +18519,39 @@
           }
         }
       },
+      "LessonPlanProgress": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offeringLabel": {
+            "type": "string"
+          },
+          "planned": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "done": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "percentDone": {
+            "type": "number",
+            "format": "double"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonPlanView"
+            }
+          },
+          "canEdit": {
+            "type": "boolean"
+          }
+        }
+      },
       "BalanceView": {
         "type": "object",
         "properties": {
@@ -12618,6 +18576,287 @@
           },
           "available": {
             "type": "number"
+          }
+        }
+      },
+      "HallTicketPaper": {
+        "type": "object",
+        "properties": {
+          "subjectCode": {
+            "type": "string"
+          },
+          "subjectName": {
+            "type": "string"
+          },
+          "examDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time-local"
+          },
+          "durationMin": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roomCode": {
+            "type": "string"
+          }
+        }
+      },
+      "HallTicketView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ticketNo": {
+            "type": "string"
+          },
+          "examId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "examName": {
+            "type": "string"
+          },
+          "termName": {
+            "type": "string"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HallTicketPaper"
+            }
+          },
+          "notEligibleSubjects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feeDuesWarning": {
+            "type": "boolean"
+          },
+          "collegeName": {
+            "type": "string"
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "totalCharged": {
+            "type": "number"
+          },
+          "totalPaid": {
+            "type": "number"
+          },
+          "totalConcession": {
+            "type": "number"
+          },
+          "balance": {
+            "type": "number"
+          },
+          "overdue": {
+            "type": "number"
+          },
+          "obligations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObligationView"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentView"
+            }
+          },
+          "refunds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefundView"
+            }
+          },
+          "ledger": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerView"
+            }
+          },
+          "canPay": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LedgerView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entryType": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "DueRow": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "batch": {
+            "type": "string"
+          },
+          "outstanding": {
+            "type": "number"
+          },
+          "overdue": {
+            "type": "number"
+          },
+          "oldestDue": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "PaperStats": {
+        "type": "object",
+        "properties": {
+          "paperId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "sectionName": {
+            "type": "string"
+          },
+          "appeared": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "passed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "absent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notEligible": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average": {
+            "type": "number"
+          },
+          "passPercent": {
+            "type": "number"
+          }
+        }
+      },
+      "GradeBand": {
+        "type": "object",
+        "properties": {
+          "grade": {
+            "type": "string"
+          },
+          "minPercent": {
+            "type": "number"
+          },
+          "gradePoint": {
+            "type": "number"
+          },
+          "passing": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GradeRuleView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "versionNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "passPercent": {
+            "type": "number"
+          },
+          "decimals": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "bands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GradeBand"
+            }
           }
         }
       },
@@ -12773,6 +19012,72 @@
           }
         }
       },
+      "CourseCard": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subjectCode": {
+            "type": "string"
+          },
+          "subjectName": {
+            "type": "string"
+          },
+          "sectionName": {
+            "type": "string"
+          },
+          "teacherName": {
+            "type": "string"
+          },
+          "materials": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "openAssignments": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "myRole": {
+            "type": "string"
+          }
+        }
+      },
+      "CourseDetail": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "teacherName": {
+            "type": "string"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaterialView"
+            }
+          },
+          "assignments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignmentView"
+            }
+          },
+          "lessonPlanPercent": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
       "InvitationInfo": {
         "type": "object",
         "properties": {
@@ -12787,10 +19092,10 @@
       "CsrfToken": {
         "type": "object",
         "properties": {
-          "parameterName": {
+          "token": {
             "type": "string"
           },
-          "token": {
+          "parameterName": {
             "type": "string"
           },
           "headerName": {
@@ -12935,6 +19240,51 @@
           },
           "shortage": {
             "type": "boolean"
+          }
+        }
+      },
+      "AssignmentDetail": {
+        "type": "object",
+        "properties": {
+          "assignment": {
+            "$ref": "#/components/schemas/AssignmentView"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canSubmit": {
+            "type": "boolean"
+          },
+          "acceptsUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "mySubmission": {
+            "$ref": "#/components/schemas/SubmissionView"
+          },
+          "roster": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RosterSubmission"
+            }
+          }
+        }
+      },
+      "RosterSubmission": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rollNo": {
+            "type": "string"
+          },
+          "studentName": {
+            "type": "string"
+          },
+          "submission": {
+            "$ref": "#/components/schemas/SubmissionView"
           }
         }
       },

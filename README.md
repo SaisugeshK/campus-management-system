@@ -69,6 +69,12 @@ see attendance to take; `ishaan.patel` and `bhavya.das` are below the attendance
 advise sections A and B; the principal and `hod.cse` publish afternoon office hours, and `assistant` manages the
 principal's calendar; four admission applications in different states.
 
+Phase 3 demo data: an approved CSE curriculum (with an open-elective group) mapped to first year and a draft revision;
+lesson plans, notes and an assignment in Programming in C (`anita.rao`); a published "Internal Assessment 1" (students
+with low attendance are recorded as not eligible) and a scheduled "End Semester Examination" (`exams`); a first-year
+fee plan with dues, office payments and some overdue fees (`accounts`); an open merit scholarship with one application
+(`diya.sharma`); and an open registration window. Online payments use a labelled sandbox gateway.
+
 Captured emails (invitations, password resets, notifications) are visible to the admin under **Administration → Demo mailbox**.
 
 ## Build the single JAR

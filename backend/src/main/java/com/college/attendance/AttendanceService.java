@@ -402,6 +402,21 @@ public class AttendanceService {
         return new OfferingReport(offeringId, lookups.offerings(List.of(offeringId)).get(offeringId), conducted.size(), (int) cancelled, min, rows);
     }
 
+    /**
+     * Attendance percentage per student for an offering, using the same denominator policy as the student and
+     * offering reports. Internal use (exam eligibility); callers apply their own permission checks.
+     */
+    @Transactional(readOnly = true)
+    public Map<UUID, Double> offeringPercents(UUID offeringId) {
+        boolean excusedIn = policy.getBool("attendance.excused_in_denominator", false);
+        List<TeachingSession> conducted = sessions.findConductedForOffering(offeringId);
+        Map<UUID, List<AttendanceRecord>> byStudent = conducted.isEmpty() ? Map.of() : records.findBySessionIdIn(
+                conducted.stream().map(TeachingSession::getId).toList()).stream().collect(Collectors.groupingBy(AttendanceRecord::getStudentId));
+        Map<UUID, Double> out = new java.util.HashMap<>();
+        byStudent.forEach((student, recs) -> out.put(student, percent(recs, excusedIn)));
+        return out;
+    }
+
     private static int count(List<AttendanceRecord> recs, String status) {
         return (int) recs.stream().filter(r -> status.equals(r.getStatus())).count();
     }

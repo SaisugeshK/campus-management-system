@@ -135,7 +135,9 @@ public class OrganizationController {
     @GetMapping("/college/batches")
     public List<BatchView> batches(@RequestParam(required = false) UUID programId) {
         currentUser.get();
-        return org.batches(programId);
+        List<BatchView> list = org.batches(programId);
+        java.util.Map<UUID, String> labels = lookups.batches(list.stream().map(BatchView::id).toList());
+        return list.stream().map(v -> v.withLabel(labels.get(v.id()))).toList();
     }
 
     @PostMapping("/college/batches")

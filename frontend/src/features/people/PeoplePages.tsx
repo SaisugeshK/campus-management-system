@@ -12,6 +12,9 @@ import { Badge, Button, Card, ConfirmButton, Details, EmptyState, ErrorBox, Page
 import { useToast } from "../../components/Toast";
 import { fmtDate, fmtDateTime, humanize, todayIso } from "../../lib/format";
 import { StudentAttendanceView } from "../teaching/TeachingPages";
+import { ResultsView } from "../exams/ExamPages";
+import { AccountView } from "../finance/FinancePages";
+import { DegreeProgressCard } from "../registration/RegistrationPages";
 
 // ================================================================== admissions
 
@@ -131,7 +134,7 @@ export function AdmissionDetailPage() {
         fields={[
           { name: "decision", label: "Decision", type: "select", required: true, options: ["ACCEPT", "WAITLIST", "REJECT"] },
           { name: "offerValidDays", label: "Offer valid for (days)", type: "number", min: 1, max: 90, hidden: (v) => v.decision !== "ACCEPT" },
-          { name: "targetBatchId", label: "Batch (optional)", type: "select", optionsFrom: { endpoint: "/api/v1/college/batches", label: (r: any) => `${r.programCode ?? ""} ${r.name}` }, hidden: (v) => v.decision !== "ACCEPT" },
+          { name: "targetBatchId", label: "Batch (optional)", type: "select", optionsFrom: { endpoint: "/api/v1/college/batches", label: (r: any) => r.label ?? r.name }, hidden: (v) => v.decision !== "ACCEPT" },
           { name: "notes", label: "Notes", type: "textarea", span: 2 },
         ]}
         initial={{ decision: "ACCEPT", offerValidDays: 14 }} onSubmit={(v) => act("decision", v, "Decision recorded")} />
@@ -175,7 +178,7 @@ export function StudentDetailPage({ idOverride }: { idOverride?: string }) {
   const qc = useQueryClient();
   const toast = useToast();
   const { hasRole, can } = useAuth();
-  const [tab, setTab] = useState<"profile" | "attendance" | "history">("profile");
+  const [tab, setTab] = useState<"profile" | "attendance" | "results" | "fees" | "history">("profile");
   const [dialog, setDialog] = useState<null | "edit" | "guardian" | "section" | "status" | "adviser">(null);
   const q = useQuery({ queryKey: ["student", id], queryFn: () => get<StudentDetail>(`/api/v1/students/${id}`), enabled: !!id });
   const advisers = useQuery({ queryKey: ["advisers", id], queryFn: () => get<Adviser[]>(`/api/v1/students/${id}/advisers`), enabled: !!id });
@@ -186,6 +189,8 @@ export function StudentDetailPage({ idOverride }: { idOverride?: string }) {
   const refresh = () => { qc.invalidateQueries({ queryKey: ["student", id] }); qc.invalidateQueries({ queryKey: ["advisers", id] }); };
   const current = advisers.data?.find((a) => a.active);
   const canAssignAdviser = can("students.manage") || hasRole("HOD");
+  // Teachers and advisers do not see fees; the server enforces the same rule.
+  const showFees = ["SELF", "GUARDIAN", "COLLEGE"].includes(d.accessLevel) || can("fees.manage");
   return (
     <>
       <PageHeader title={s.fullName} crumbs={!idOverride && <Link to="/students">Students</Link>}
@@ -195,7 +200,8 @@ export function StudentDetailPage({ idOverride }: { idOverride?: string }) {
           <Button onClick={() => setDialog("section")}>Change section</Button>
           <Button onClick={() => setDialog("status")}>Change status</Button>
         </>} />
-      <Tabs value={tab} onChange={setTab} tabs={[{ id: "profile", label: "Profile" }, { id: "attendance", label: "Attendance" }, { id: "history", label: "Enrolment history" }]} />
+      <Tabs value={tab} onChange={setTab} tabs={[{ id: "profile", label: "Profile" }, { id: "attendance", label: "Attendance" }, { id: "results", label: "Results" },
+        ...(showFees ? [{ id: "fees" as const, label: "Fees" }] : []), { id: "history", label: "Enrolment history" }]} />
       {tab === "profile" && <div className="grid-2">
         <Card title="Profile">
           <Details items={[
@@ -233,6 +239,11 @@ export function StudentDetailPage({ idOverride }: { idOverride?: string }) {
         </div>
       </div>}
       {tab === "attendance" && <StudentAttendanceView studentId={s.id} />}
+      {tab === "results" && <div className="stack-lg">
+        <ResultsView url={`/api/v1/results/students/${s.id}`} self={d.accessLevel === "SELF"} />
+        <DegreeProgressCard url={`/api/v1/registrations/progress/${s.id}`} />
+      </div>}
+      {tab === "fees" && <AccountView url={`/api/v1/fees/students/${s.id}`} />}
       {tab === "history" && (
         <Card bodyless>
           <DataTable rows={d.enrollments} rowKey={(r) => r.id} columns={[
