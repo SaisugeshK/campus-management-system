@@ -80,6 +80,12 @@ Phase 4 demo data: a published CSE circular students must acknowledge (`anita.ra
 (`anita.rao`) and an FDP waiting for verification (`vikram.singh`), and an approved industrial visit (`arjun.das`, with
 three students on it) and tech fest (`meera.nair`) on the events calendar.
 
+Phase 5 demo data: a counsellor account (`counsellor`); mentoring meetings with open follow-ups for advisees; an
+issued bonafide certificate (`aarav.kumar`) and one waiting for `office`; an active research project with a
+publication (`anita.rao`) and one needing ethics clearance (`vikram.singh`); a company with an open internship drive
+(`tanvi.joshi` has applied) and a draft placement drive (`placement`); an open mid-semester course-feedback survey and
+accreditation evidence (`quality`). Certificates can be checked without signing in at `/verify/<code>`.
+
 Captured emails (invitations, password resets, notifications) are visible to the admin under **Administration → Demo mailbox**.
 
 ## Build the single JAR

@@ -41,3 +41,11 @@ or **Approval templates** — unless noted. Resolve each before its workflow goe
 | Achievements | Owners submit with a file or verification link; a verifier in their department (not themselves) verifies, returns or rejects; publication is a separate ACHIEVEMENT approval of a verified record | ACHIEVEMENT template |
 | Event permissions | Dates are checked when given (end not before start, not in the past). Approved requests with a date go on the campus calendar; requests created through the API without dates are approved as before but get no calendar entry | Code rule |
 | Trip participants | Organizers add students up to the approved number; students confirm or decline themselves. Guardian consent is not collected yet | Code rule |
+| Mentoring | The active adviser, the department's HOD and counsellors see a student's mentoring record. Meeting summaries and actions are shared with the student; adviser notes are not | Code rule |
+| Counselling | Confidential notes are read only by their author and the Counsellor role (`mentoring.confidential`); every read is audited. Principals and HODs do not see them by default | COUNSELLOR role |
+| Certificates | Bonafide and transcript: issued directly by office staff. Transfer certificate: office then principal approval, and no outstanding fees. Revoked certificates stay on record and show as revoked when verified | TRANSFER_CERTIFICATE template |
+| Transcripts | Only published results of credit-bearing exams; the best passing result per subject; CGPA weighted by credits | Code rule |
+| Research ethics | Needed when the project says so (human participants, personal data); the protocol is attached to the project; research committee (quality coordinator) then principal | RESEARCH_ETHICS template |
+| Placements | One accepted full-time offer per student; accepting it withdraws other open placement applications. Internships are not limited. CGPA and backlogs are snapshotted when applying | Code rule / database constraint |
+| Feedback | Anonymous by default. Teachers see averages for their own classes only after the survey closes and with at least the survey's minimum answers (default 5); written comments go to quality staff only | Survey settings |
+

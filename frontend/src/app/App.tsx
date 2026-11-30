@@ -9,6 +9,7 @@ import { routes } from "./routes";
 import { LoginPage } from "../features/auth/LoginPage";
 import { ForgotPasswordPage, ResetPasswordPage, AcceptInvitationPage, VerifyEmailPage } from "../features/auth/RecoveryPages";
 import { NotFoundPage } from "../features/misc/NotFoundPage";
+import { VerifyCertificatePage } from "../features/certificates/CertificatePages";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
   { path: "/reset-password", element: <ResetPasswordPage /> },
   { path: "/accept-invitation", element: <AcceptInvitationPage /> },
   { path: "/verify-email", element: <VerifyEmailPage /> },
+  { path: "/verify/:code", element: <VerifyCertificatePage /> },
   {
     element: <RequireAuth />,
     children: [{ element: <Layout />, children: [...routes, { path: "*", element: <NotFoundPage /> }] }],

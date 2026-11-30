@@ -21,6 +21,11 @@ import {
 import { CurriculaPage, CurriculumDetailPage } from "../features/curriculum/CurriculumPages";
 import { AchievementDetailPage, AchievementReviewPage, AchievementsPage, PostDetailPage, PostsPage } from "../features/content/ContentPages";
 import { EventDetailPage, EventsPage } from "../features/events/EventPages";
+import { MenteePage, MenteesPage, MyMentoringPage } from "../features/mentoring/MentoringPages";
+import { CertificateQueuePage, CertificateViewPage, MyCertificatesPage } from "../features/certificates/CertificatePages";
+import { ResearchPage, ResearchProjectPage } from "../features/research/ResearchPages";
+import { DrivePage, PlacementsPage } from "../features/placements/PlacementPages";
+import { AccreditationPage, SurveyPage, SurveysPage } from "../features/quality/QualityPages";
 import { AssignmentPage, CoursePage, CoursesPage } from "../features/learning/LearningPages";
 import { MyRegistrationPage, RegistrationAdminPage } from "../features/registration/RegistrationPages";
 import { ExamDetailPage, ExamsPage, HallTicketsPage, MarkSheetPage, MarksPage, MyResultsPage, RevaluationsPage } from "../features/exams/ExamPages";
@@ -79,6 +84,20 @@ export const routes: RouteObject[] = [
   { path: "appointments/book", element: <BookAppointmentPage /> },
   { path: "appointments/calendar", element: <ManageCalendarPage /> },
   { path: "appointments/:id", element: <AppointmentDetailPage /> },
+  // Phase 5 (Track A)
+  { path: "mentoring", element: <MenteesPage /> },
+  { path: "mentoring/me", element: <MyMentoringPage /> },
+  { path: "mentoring/students/:id", element: <MenteePage /> },
+  { path: "certificates", element: <MyCertificatesPage /> },
+  { path: "certificates/requests", element: <CertificateQueuePage /> },
+  { path: "certificates/view/:id", element: <CertificateViewPage /> },
+  { path: "research", element: <ResearchPage /> },
+  { path: "research/:id", element: <ResearchProjectPage /> },
+  { path: "placements", element: <PlacementsPage /> },
+  { path: "placements/drives/:id", element: <DrivePage /> },
+  { path: "surveys", element: <SurveysPage /> },
+  { path: "surveys/:id", element: <SurveyPage /> },
+  { path: "accreditation", element: <AccreditationPage /> },
   // Phase 4 (Track A)
   { path: "posts", element: <PostsPage /> },
   { path: "posts/:id", element: <PostDetailPage /> },
