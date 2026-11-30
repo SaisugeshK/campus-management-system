@@ -73,7 +73,7 @@ public class CertificateController {
 
     /** Public, no sign-in: minimal data only. */
     @GetMapping("/public/certificates/verify/{code}")
-    public Verification verify(@PathVariable String code) {
-        return service.verify(code);
+    public Verification verify(@PathVariable String code, jakarta.servlet.http.HttpServletRequest request) {
+        return service.verify(code, request.getRemoteAddr());
     }
 }

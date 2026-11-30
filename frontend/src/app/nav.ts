@@ -3,7 +3,7 @@ import {
   Award, BadgeIndianRupee, CreditCard, FileCheck2, FileSpreadsheet, GraduationCap as Grad, Library, NotebookPen, Ticket,
   Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
   ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
-  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
+  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, FileUp, CalendarSync, FileDown, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
   UserRound, UserRoundCheck, Users, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -116,6 +116,10 @@ export const NAV: NavSection[] = [
       { label: "Approval templates", to: "/admin/workflows", icon: Workflow, perm: ["approvals.templates"] },
       { label: "Policy settings", to: "/admin/settings", icon: Settings2, perm: ["settings.manage"] },
       { label: "Audit log", to: "/admin/audit", icon: FileSearch, perm: ["audit.view"] },
+      // Phase 6
+      { label: "Reports & exports", to: "/exports", icon: FileDown, perm: ["reports.export"] },
+      { label: "Imports", to: "/admin/imports", icon: FileUp, perm: ["staff.manage", "admissions.enroll"] },
+      { label: "Year rollover", to: "/admin/rollover", icon: CalendarSync, perm: ["students.promote"] },
       { label: "Demo mailbox", to: "/admin/mailbox", icon: Mail, perm: ["settings.manage"] },
     ],
   },

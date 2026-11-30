@@ -154,6 +154,15 @@ resource bookings, activities) is owned by the second developer.
 Phase 5 (Track A) remaining scope: browser tests for the new screens; interview rounds beyond shortlist/select;
 a department-wide mentoring view in the frontend (the API supports `departmentId` for HODs).
 
+## Phase 6 — data operations (Track A share)
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| CSV imports for students and staff: template, upload, row-level validation against the database and the file, preview, commit at most once, all-or-nothing, re-validated at commit | Done | `dataops/ImportService`, `V17` | `Phase6DataOpsTest.studentImportsAre…`, `staffImportCreates…`; Administration → Imports |
+| Imported students get numbers, an invited account, enrollment history and a guardian link; staff go through the normal onboarding (`StaffService.create`) | Done | same | same tests |
+| Academic-year rollover: preview (new year, semesters, batch moves, warnings), runs once per year (recorded result returned again), promotion/graduation through the existing per-batch promotion, history kept | Done | `dataops/RolloverService` | `rolloverIsPreviewableIdempotentAndKeepsHistory`; Administration → Year rollover |
+| Report exports: queued and generated in the background, permission and department scope fixed at request time, private files, size cap, formula-injection-safe CSV | Done | `dataops/ExportService`, `Csv`, `FileService.storeGenerated` | `exportsRunInTheBackground…`, `csvCellsCannotRunAsSpreadsheetFormulas`; Reports & exports |
+
 ## Phases 4–7
 
 | Phase | Modules | Status |
@@ -162,7 +171,9 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 | 4 | Track B: transport, activities, library, resource bookings | Not started (Track B owner) |
 | 5 | Track A: mentoring, certificates, research, placements, quality | Done (see above) |
 | 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Not started (Track B owner) |
-| 6 | Demo acceptance, imports/rollover/reports, security/performance hardening, runbooks | Not started |
+| 6 | Imports, rollover, exports (A) | Done (see above) |
+| 6 | Security scans and review, runbooks, backup/restore rehearsal (A) | Done — `docs/SECURITY_REVIEW.md` (open items listed), `docs/RUNBOOK.md`, `docs/PROVIDER_DECISIONS.md`, `scripts/security`, `scripts/backup`, `scripts/restore`, `deploy/` |
+| 6 | JMeter, cross-browser Playwright (B); acceptance (both) | Not started — see `docs/WORK_SPLIT.md` |
 | 7 | React Native mobile app | Deferred by owner until the web application is complete |
 
 ## Test evidence
@@ -179,3 +190,6 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 | 2026-11-30 | `node scripts/build/export-openapi.mjs` | OpenAPI 3.1, 261 paths |
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track A, with `Phase4Seed`) | 76 run, 0 failed, 1 skipped (date-dependent attendance); `npm run typecheck` and `eslint` clean |
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 5 Track A, with `Phase5Seed`) | 83 run, 0 failed, 0 skipped; frontend typecheck, lint, unit tests and build pass |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 6 Track A) | 89 run, 0 failed, 0 skipped; frontend unit tests and build pass |
+| 2026-11-30 | `node scripts/security/run-scans.mjs` | npm audit 0 findings; secret scan clean; SBOM generated; Dependency-Check and ZAP not run (open items) |
+| 2026-11-30 | Backup + restore rehearsal (`scripts/backup`, `scripts/restore`) | PASS: `campus_dev` schema 16; `campus_test` schema 17 with 9/9 files verified |

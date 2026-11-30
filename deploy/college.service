@@ -1,0 +1,25 @@
+# systemd unit for the college portal. Install to /etc/systemd/system/college.service.
+[Unit]
+Description=College management portal
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=college
+Group=college
+EnvironmentFile=/etc/college/college.env
+WorkingDirectory=/opt/college
+ExecStart=/usr/bin/java -Xms512m -Xmx1g -jar /opt/college/college-management.jar --spring.profiles.active=prod
+SuccessExitStatus=143
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/college /var/log/college
+
+[Install]
+WantedBy=multi-user.target

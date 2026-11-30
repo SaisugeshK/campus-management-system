@@ -244,3 +244,8 @@ dl.details dd { margin: 0; }
   .main, .content { margin: 0 !important; padding: 0 !important; }
   .certificate { border: none; padding: 0; max-width: none; }
 }
+
+/* Phase 6: import preview */
+.table-scroll { overflow-x: auto; }
+.table tr.row-error td { background: var(--danger-soft); }
+button.course-card { text-align: left; font: inherit; cursor: pointer; }

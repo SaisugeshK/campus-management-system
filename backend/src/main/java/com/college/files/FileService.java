@@ -124,6 +124,42 @@ public class FileService {
         return f;
     }
 
+    /**
+     * Stores a file the server generated (for example a report export) as a private file owned by {@code ownerId}.
+     * No attach policy applies: the caller has already checked the owner may have this content.
+     */
+    @Transactional
+    public StoredFile storeGenerated(byte[] content, String name, String contentType, UUID ownerId, String retention) {
+        UUID id = UUID.randomUUID();
+        LocalDate today = LocalDate.now();
+        String key = today.getYear() + "/" + String.format("%02d", today.getMonthValue()) + "/" + id + ".bin";
+        Path target = root.resolve(key).normalize();
+        if (!target.startsWith(root)) throw new IllegalStateException("Invalid storage path");
+        String sha;
+        try {
+            Files.createDirectories(target.getParent());
+            Files.write(target, content);
+            sha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(content));
+        } catch (Exception e) {
+            deleteQuietly(target);
+            throw new IllegalStateException("Could not store file", e);
+        }
+        StoredFile f = new StoredFile();
+        f.setId(id);
+        f.setOriginalName(sanitizeName(name));
+        f.setContentType(contentType);
+        f.setSizeBytes(content.length);
+        f.setSha256(sha);
+        f.setStorageKey(key);
+        f.setOwnerId(ownerId);
+        f.setAudience(StoredFile.PRIVATE);
+        f.setRetentionCategory(retention == null ? "GENERAL" : retention);
+        f.setCreatedAt(Instant.now());
+        files.saveAndFlush(f); // callers link to it with plain SQL in the same transaction
+        audit.recordAs(ownerId, "file.generate", "StoredFile", id, f.getOriginalName());
+        return f;
+    }
+
     @Transactional(readOnly = true)
     public StoredFile metadata(UUID id) {
         StoredFile f = files.findById(id).filter(x -> x.getDeletedAt() == null).orElseThrow(() -> ApiException.notFound("File"));
