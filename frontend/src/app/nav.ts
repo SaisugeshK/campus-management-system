@@ -3,7 +3,7 @@ import {
   Award, BadgeIndianRupee, CreditCard, FileCheck2, FileSpreadsheet, GraduationCap as Grad, Library, NotebookPen, Ticket,
   Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
   ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
-  LayoutDashboard, Layers, ListChecks, Mail, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
+  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
   UserRound, UserRoundCheck, Users, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -29,6 +29,10 @@ export const NAV: NavSection[] = [
       { label: "Notifications", to: "/notifications", icon: Bell },
       { label: "My requests", to: "/requests", icon: FileStack },
       { label: "Approvals", to: "/approvals", icon: Inbox, perm: ["approvals.decide"] },
+      // Phase 4 (Track A)
+      { label: "Circulars & news", to: "/posts", icon: Megaphone },
+      { label: "Events & trips", to: "/events", icon: PartyPopper },
+      { label: "Achievements", to: "/achievements", icon: Medal },
     ],
   },
   {

@@ -4,7 +4,7 @@ Requirement → code → test matrix for [PLAN.md](../PLAN.md). Status values: *
 server-side permissions and tests), **Partial**, **Simulated** (demo adapter, clearly labelled), **Not started**.
 Updated at the end of each phase. Nothing here is claimed complete without a passing test.
 
-_Last updated: Phase 3 complete (2026-11-30). Backend 70 tests and browser 21 tests pass; see Test evidence._
+_Last updated: Phase 4 Track A complete (2026-11-30). Backend tests pass; see Test evidence._
 
 ## Phase 0 — foundation
 
@@ -115,11 +115,32 @@ swaps/reschedules/extra classes and biometric import; Playwright specs; OpenAPI 
 Phase 3 remaining scope: a production payment-gateway adapter (needs a provider choice and owner approval); dedicated
 tests for lesson plans and hall-ticket withholding. Payroll stays in Phase 5.
 
+## Phase 4 (Track A) — circulars and news, achievements, event and trip permissions
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| Circulars and news: author draft → department review → publisher approval (CIRCULAR route) → publish → notify → expire | Done | `content/PostService`, `V15` | `Phase4ContentTest.circularIsReviewedPublishedToItsAudienceAcknowledgedAndRevised`; Circulars & news screens |
+| Targeted audiences (everyone, staff, students, role, department, batch) enforced for the feed, detail view and attached files | Done | `PostService.audienceMatch`, `ContentSupport.PostFiles` | same test (other-department reader gets 404) |
+| Scheduling and expiry; scheduled posts announced once when their time comes | Done | `PostService.notifyDue`, `ContentSupport.ContentJobs` (every minute) | `scheduledPostsStayHiddenUntilTheirTimeAndPublicPostsReachTheSite` |
+| Acknowledgment records user, time and version; report of who has not acknowledged | Done | `post_acknowledgments` | circular test; post detail → Acknowledgments |
+| Editing a published circular creates a new version that is reviewed again while the published one stays live | Done | `PostService.update` | circular test (v2 needs a new acknowledgment) |
+| Public publishing only by holders of `content.publish_public`; public endpoints need no sign-in | Done | `PostService.beforeDecision`, `/api/v1/public/posts` | scheduled/public test |
+| Achievements (exams passed, certifications, FDPs, publications, patents, grants, awards…) with evidence (files or link) | Done | `content/AchievementService` | `achievementEvidenceIsVerifiedSeparatelyFromPublication`; Achievements screens |
+| Evidence verification (department verifier, never the owner) separate from publication (ACHIEVEMENT route); verified records locked; evidence private to owner and verifiers | Done | same | same test |
+| Event, guest lecture, industrial visit, conference and external exam permissions: details checked on submission, approved requests put on the campus calendar exactly once; revocation cancels and notifies | Done | `events/*`, `ApprovalEffectHandler.ownsCreation` | `Phase4EventsTest`; Events & trips screens |
+| Students on approved trips/events, capped at the approved number under a row lock; students confirm or decline | Done | `EventService.addParticipants/consent` | `approvedVisitIsScheduledWithCappedParticipantsWhoConfirm` |
+| Phase 4 (Track A) demo data | Done | `demo/Phase4Seed` | loaded by tests and the demo profile |
+
+Phase 4 (Track A) remaining scope: browser tests for the new screens; guardian consent for trips (students confirm
+for themselves today); a public news page in the frontend (the public API exists). Track B (transport, library,
+resource bookings, activities) is owned by the second developer.
+
 ## Phases 4–7
 
 | Phase | Modules | Status |
 |---|---|---|
-| 4 | Transport, activities, events/permissions, circulars, achievements, library, resource bookings | Not started (generic permission requests already work through the approval engine) |
+| 4 | Track A: circulars, achievements, events/permissions | Done (see above) |
+| 4 | Track B: transport, activities, library, resource bookings | Not started (Track B owner) |
 | 5 | Hostel, payroll, procurement/assets, placements, research, mentoring, certificates, services, visitors, alumni, quality | Not started |
 | 6 | Demo acceptance, imports/rollover/reports, security/performance hardening, runbooks | Not started |
 | 7 | React Native mobile app | Deferred by owner until the web application is complete |
@@ -136,3 +157,4 @@ tests for lesson plans and hall-ticket withholding. Payroll stays in Phase 5.
 | 2026-11-30 | `node scripts/build/build.mjs` (full build with tests) | 70 backend tests run, 0 failed, 1 skipped (date-dependent attendance); frontend unit tests pass |
 | 2026-11-30 | `cd frontend && npx playwright test --project=chromium --project=mobile` | 21 passed, 2 skipped; Phase 3 specs re-run after a test fix: 5 passed |
 | 2026-11-30 | `node scripts/build/export-openapi.mjs` | OpenAPI 3.1, 261 paths |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track A, with `Phase4Seed`) | 76 run, 0 failed, 1 skipped (date-dependent attendance); `npm run typecheck` and `eslint` clean |

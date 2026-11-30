@@ -35,3 +35,9 @@ or **Approval templates** — unless noted. Resolve each before its workflow goe
 | Revaluation | Open for 7 days after publication (per exam), once per paper; fee 0 by default | `exams.revaluation_days`, `exams.revaluation_fee` |
 | Payments | The demo uses a clearly labelled sandbox gateway; unfinished online attempts expire after 30 minutes; a late success callback still applies; overpayments become credit on account | `finance.payment_expiry_minutes`; gateway choice is an owner decision |
 | Refunds and scholarships | Refunds: accounts review, then principal. Scholarships: finance recommends (capped by the scheme), principal approves; awards apply to outstanding fees, tuition first | REFUND / SCHOLARSHIP templates |
+| Circulars | Department review (HOD), then publisher. College-wide posts skip the department stage. Any edit to a published post is a new version that is reviewed again; readers keep seeing the published version until then | CIRCULAR template |
+| Circular audiences | Everyone, all staff, all students, a role, a department (its staff and students) or a batch. Authors, reviewers and publishers always see the post | Code rule |
+| Public content | Only holders of `content.publish_public` can approve the final stage of a public post or achievement | Role permissions |
+| Achievements | Owners submit with a file or verification link; a verifier in their department (not themselves) verifies, returns or rejects; publication is a separate ACHIEVEMENT approval of a verified record | ACHIEVEMENT template |
+| Event permissions | Dates are checked when given (end not before start, not in the past). Approved requests with a date go on the campus calendar; requests created through the API without dates are approved as before but get no calendar entry | Code rule |
+| Trip participants | Organizers add students up to the approved number; students confirm or decline themselves. Guardian consent is not collected yet | Code rule |

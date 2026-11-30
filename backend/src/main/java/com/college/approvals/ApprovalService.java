@@ -84,7 +84,7 @@ public class ApprovalService {
     /** Creates a draft owned by the current user (generic permission requests from the requests screen). */
     public ApprovalRequest create(NewRequest req) {
         AuthContext ctx = currentUser.require("requests.create");
-        if (handlers.containsKey(req.requestType())) {
+        if (handlers.containsKey(req.requestType()) && handlers.get(req.requestType()).ownsCreation()) {
             // Domain-owned types (leave, bookings...) must be created through their module so the subject exists.
             throw ApiException.badRequest("domain_request_type", "Create " + req.requestType() + " requests from its own screen");
         }

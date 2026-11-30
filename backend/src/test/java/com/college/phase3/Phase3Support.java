@@ -9,14 +9,14 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Shared helpers for Phase 3 tests. */
-abstract class Phase3Support extends IntegrationTestBase {
+public abstract class Phase3Support extends IntegrationTestBase {
 
     /**
      * Drives an approval request to completion as the principal. Routes whose first approver is the requester's own
      * role (accountant, exam officer, HOD) are re-routed to the principal by the engine, so the principal decides each
      * stage.
      */
-    protected void approveFully(String requestId) throws Exception {
+    public void approveFully(String requestId) throws Exception {
         UUID requester = jdbc.queryForObject("select requester_id from approval_requests where id = ?::uuid", UUID.class, requestId);
         for (int i = 0; i < 6; i++) {
             String status = jdbc.queryForObject("select status from approval_requests where id = ?::uuid", String.class, requestId);

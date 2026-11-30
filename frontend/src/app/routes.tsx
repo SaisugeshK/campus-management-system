@@ -19,6 +19,8 @@ import {
   RecruitmentPage, StaffDetailPage, StaffPage, StudentDetailPage, StudentsPage,
 } from "../features/people/PeoplePages";
 import { CurriculaPage, CurriculumDetailPage } from "../features/curriculum/CurriculumPages";
+import { AchievementDetailPage, AchievementReviewPage, AchievementsPage, PostDetailPage, PostsPage } from "../features/content/ContentPages";
+import { EventDetailPage, EventsPage } from "../features/events/EventPages";
 import { AssignmentPage, CoursePage, CoursesPage } from "../features/learning/LearningPages";
 import { MyRegistrationPage, RegistrationAdminPage } from "../features/registration/RegistrationPages";
 import { ExamDetailPage, ExamsPage, HallTicketsPage, MarkSheetPage, MarksPage, MyResultsPage, RevaluationsPage } from "../features/exams/ExamPages";
@@ -77,6 +79,14 @@ export const routes: RouteObject[] = [
   { path: "appointments/book", element: <BookAppointmentPage /> },
   { path: "appointments/calendar", element: <ManageCalendarPage /> },
   { path: "appointments/:id", element: <AppointmentDetailPage /> },
+  // Phase 4 (Track A)
+  { path: "posts", element: <PostsPage /> },
+  { path: "posts/:id", element: <PostDetailPage /> },
+  { path: "achievements", element: <AchievementsPage /> },
+  { path: "achievements/review", element: <AchievementReviewPage /> },
+  { path: "achievements/:id", element: <AchievementDetailPage /> },
+  { path: "events", element: <EventsPage /> },
+  { path: "events/:id", element: <EventDetailPage /> },
   // Phase 3
   { path: "curricula", element: <CurriculaPage /> },
   { path: "curricula/:id", element: <CurriculumDetailPage /> },
