@@ -3,7 +3,7 @@ import {
   Award, BadgeIndianRupee, CreditCard, FileCheck2, FileSpreadsheet, GraduationCap as Grad, Library, NotebookPen, Ticket,
   Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
   ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
-  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
+  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
   UserRound, UserRoundCheck, Users, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -57,12 +57,25 @@ export const NAV: NavSection[] = [
       { label: "My courses", to: "/courses", icon: Library, link: "staffId" },
       { label: "My courses", to: "/courses", icon: Library, link: "studentId" },
       { label: "Registration", to: "/registration", icon: NotebookPen, link: "studentId" },
+      // Phase 5 (Track A)
+      { label: "My adviser", to: "/mentoring/me", icon: HeartHandshake, link: "studentId" },
+      { label: "My certificates", to: "/certificates", icon: FileBadge, link: "studentId" },
+      { label: "Placements", to: "/placements", icon: Handshake, link: "studentId" },
+      { label: "Feedback", to: "/surveys", icon: MessageSquareText, link: "studentId" },
       { label: "Hall tickets", to: "/hall-tickets", icon: Ticket, link: "studentId" },
       { label: "My results", to: "/results", icon: Grad, link: "studentId" },
       { label: "Marks", to: "/marks", icon: FileSpreadsheet, perm: ["marks.enter", "marks.moderate"] },
       { label: "Registrations", to: "/registrations", icon: NotebookPen, link: "staffId" },
       { label: "Exams", to: "/exams", icon: FileCheck2, perm: ["exams.manage", "marks.publish"] },
       { label: "Curricula", to: "/curricula", icon: ScrollText, perm: ["curriculum.view", "curriculum.propose", "curriculum.approve"] },
+      // Phase 5 (Track A)
+      { label: "Mentoring", to: "/mentoring", icon: HeartHandshake, link: "staffId" },
+      { label: "Research", to: "/research", icon: FlaskConical, perm: ["research.submit", "research.manage"] },
+      { label: "Feedback & surveys", to: "/surveys", icon: MessageSquareText, link: "staffId" },
+      { label: "Feedback & surveys", to: "/surveys", icon: MessageSquareText, perm: ["surveys.manage", "quality.results"] },
+      { label: "Certificate requests", to: "/certificates/requests", icon: Stamp, perm: ["certificates.issue"] },
+      { label: "Placements", to: "/placements", icon: Handshake, perm: ["placements.manage"] },
+      { label: "Accreditation", to: "/accreditation", icon: FileBadge, perm: ["accreditation.manage"] },
     ],
   },
   {

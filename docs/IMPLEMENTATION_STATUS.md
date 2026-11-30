@@ -4,7 +4,7 @@ Requirement → code → test matrix for [PLAN.md](../PLAN.md). Status values: *
 server-side permissions and tests), **Partial**, **Simulated** (demo adapter, clearly labelled), **Not started**.
 Updated at the end of each phase. Nothing here is claimed complete without a passing test.
 
-_Last updated: Phase 4 Track A complete (2026-11-30). Backend tests pass; see Test evidence._
+_Last updated: Phase 5 Track A complete (2026-11-30). Backend tests pass; see Test evidence._
 
 ## Phase 0 — foundation
 
@@ -135,13 +135,33 @@ Phase 4 (Track A) remaining scope: browser tests for the new screens; guardian c
 for themselves today); a public news page in the frontend (the public API exists). Track B (transport, library,
 resource bookings, activities) is owned by the second developer.
 
+## Phase 5 (Track A) — mentoring, certificates and transcripts, research, placements, quality
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| Mentoring: advisers record meetings (summary and actions shared with the student, adviser notes private), follow-ups, academic standing per mentee | Done | `mentoring/*`, `V16` | `Phase5AcademicServicesTest.advisersRecordMeetingsAndConfidentialNotesStayRestricted`; Mentoring, My adviser screens |
+| Confidential counselling notes: author and `mentoring.confidential` holders only (new Counsellor role); every view audited | Done | `MentoringService`, `V16` role | same test (HOD sees meetings, not notes; audit row) |
+| Certificates: bonafide and transcript issued by certificate staff; transfer certificate through TRANSFER_CERTIFICATE approval (office → principal) and blocked while fees are outstanding | Done | `certificates/*` | `certificatesAreIssued…`, `transcriptsNeedPublishedResults…` |
+| Unique serial numbers, snapshot of certified data, revocation, public verification with minimal data (`/api/v1/public/certificates/verify/{code}`, page `/verify/{code}`) | Done | `CertificateService` | certificate tests; printable certificate page |
+| Transcripts from published credit-bearing results only (CGPA, earned credits) | Done | `exams/AcademicRecord` | transcript test |
+| Research projects, grants, collaborators, publications (unique DOI); ethics clearance through RESEARCH_ETHICS (research committee → principal) with the protocol attached to the project; projects needing it cannot start before approval | Done | `research/*` | `researchNeedsEthicsApprovalBeforeItStartsAndDoisAreUnique`; Research screens |
+| Placements: companies, drives/internships with eligibility (programmes, graduating year, minimum CGPA, maximum backlogs) and an eligibility snapshot per application; shortlist / select / reject; offers | Done | `placements/*` | `eligibleStudentsApplyAndHoldAtMostOneAcceptedPlacement`; Placements screens |
+| One accepted full-time offer per student (database constraint); accepting withdraws other open placement applications; internships unaffected; placement statistics | Done | `V16` partial unique index, `PlacementService.respond` | same test |
+| Course/faculty feedback and general surveys: anonymous answers stored apart from who answered; once per class; restricted results (teachers: own classes, after closing, minimum answers, no comments) | Done | `quality/SurveyService` | `courseFeedbackIsAnonymousOncePerClassAndResultsAreRestricted`; Feedback & surveys screens |
+| Accreditation evidence (NAAC/NBA/NIRF/ISO) with documents, quality staff only | Done | `quality/AccreditationService` | `accreditationEvidenceIsForQualityStaffOnly`; Accreditation screen |
+| Phase 5 (Track A) demo data | Done | `demo/Phase5Seed` | loaded by tests and the demo profile |
+
+Phase 5 (Track A) remaining scope: browser tests for the new screens; interview rounds beyond shortlist/select;
+a department-wide mentoring view in the frontend (the API supports `departmentId` for HODs).
+
 ## Phases 4–7
 
 | Phase | Modules | Status |
 |---|---|---|
 | 4 | Track A: circulars, achievements, events/permissions | Done (see above) |
 | 4 | Track B: transport, activities, library, resource bookings | Not started (Track B owner) |
-| 5 | Hostel, payroll, procurement/assets, placements, research, mentoring, certificates, services, visitors, alumni, quality | Not started |
+| 5 | Track A: mentoring, certificates, research, placements, quality | Done (see above) |
+| 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Not started (Track B owner) |
 | 6 | Demo acceptance, imports/rollover/reports, security/performance hardening, runbooks | Not started |
 | 7 | React Native mobile app | Deferred by owner until the web application is complete |
 
@@ -158,3 +178,4 @@ resource bookings, activities) is owned by the second developer.
 | 2026-11-30 | `cd frontend && npx playwright test --project=chromium --project=mobile` | 21 passed, 2 skipped; Phase 3 specs re-run after a test fix: 5 passed |
 | 2026-11-30 | `node scripts/build/export-openapi.mjs` | OpenAPI 3.1, 261 paths |
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track A, with `Phase4Seed`) | 76 run, 0 failed, 1 skipped (date-dependent attendance); `npm run typecheck` and `eslint` clean |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 5 Track A, with `Phase5Seed`) | 83 run, 0 failed, 0 skipped; frontend typecheck, lint, unit tests and build pass |
