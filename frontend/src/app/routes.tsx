@@ -26,6 +26,7 @@ import { CertificateQueuePage, CertificateViewPage, MyCertificatesPage } from ".
 import { ResearchPage, ResearchProjectPage } from "../features/research/ResearchPages";
 import { DrivePage, PlacementsPage } from "../features/placements/PlacementPages";
 import { AccreditationPage, SurveyPage, SurveysPage } from "../features/quality/QualityPages";
+import { ExportsPage, ImportsPage, RolloverPage } from "../features/dataops/DataOpsPages";
 import { AssignmentPage, CoursePage, CoursesPage } from "../features/learning/LearningPages";
 import { MyRegistrationPage, RegistrationAdminPage } from "../features/registration/RegistrationPages";
 import { ExamDetailPage, ExamsPage, HallTicketsPage, MarkSheetPage, MarksPage, MyResultsPage, RevaluationsPage } from "../features/exams/ExamPages";
@@ -84,6 +85,10 @@ export const routes: RouteObject[] = [
   { path: "appointments/book", element: <BookAppointmentPage /> },
   { path: "appointments/calendar", element: <ManageCalendarPage /> },
   { path: "appointments/:id", element: <AppointmentDetailPage /> },
+  // Phase 6
+  { path: "admin/imports", element: <ImportsPage /> },
+  { path: "admin/rollover", element: <RolloverPage /> },
+  { path: "exports", element: <ExportsPage /> },
   // Phase 5 (Track A)
   { path: "mentoring", element: <MenteesPage /> },
   { path: "mentoring/me", element: <MyMentoringPage /> },

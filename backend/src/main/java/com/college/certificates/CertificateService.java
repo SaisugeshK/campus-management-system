@@ -83,10 +83,12 @@ public class CertificateService {
     private final NotificationService notifications;
     private final JsonMapper json;
     private final AppProperties props;
+    private final com.college.shared.security.RateLimiter rateLimiter;
 
     public CertificateService(JdbcTemplate jdbc, CurrentUser currentUser, @Lazy ApprovalService approvals, AcademicRecord record,
                               FinanceStatus finance, SequenceService sequences, AuditService audit,
-                              NotificationService notifications, JsonMapper json, AppProperties props) {
+                              NotificationService notifications, JsonMapper json, AppProperties props,
+                              com.college.shared.security.RateLimiter rateLimiter) {
         this.jdbc = jdbc;
         this.currentUser = currentUser;
         this.approvals = approvals;
@@ -97,6 +99,7 @@ public class CertificateService {
         this.notifications = notifications;
         this.json = json;
         this.props = props;
+        this.rateLimiter = rateLimiter;
     }
 
     // ================================================================== student
@@ -228,7 +231,8 @@ public class CertificateService {
 
     /** Public: confirms a certificate exists and whether it is valid, with minimal personal data. */
     @Transactional(readOnly = true)
-    public Verification verify(String code) {
+    public Verification verify(String code, String ip) {
+        rateLimiter.hit("certificate-verify:" + ip, 30, java.time.Duration.ofMinutes(15));
         if (code == null || !code.matches("[A-Z0-9-]{6,20}")) throw ApiException.notFound("Certificate");
         return jdbc.query("""
                 select c.serial_no, c.cert_type, c.status, s.full_name, p.name, c.issued_at, c.revoked_at from certificates c

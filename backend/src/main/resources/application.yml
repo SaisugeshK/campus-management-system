@@ -149,6 +149,10 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
 server:
+  # Behind the HTTPS reverse proxy (docs/RUNBOOK.md): listen on localhost only and take the client address from
+  # X-Forwarded-For set by the trusted local proxy, so per-client rate limits and audit IPs are correct.
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  forward-headers-strategy: native
   servlet:
     session:
       cookie:

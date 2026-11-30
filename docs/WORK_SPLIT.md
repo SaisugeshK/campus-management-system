@@ -47,9 +47,18 @@ by phase: modules that depend on each other stay with the same owner.
 
 ## Phase 6 — together
 
-Demo acceptance, imports and academic-year rollover, reports and exports, security scans, JMeter load tests,
-production runbooks. Split by task when Phases 3–5 are merged. Phase 7 (React Native) starts after the web app is
-accepted.
+Track A finished Phases 3–5 first, so Phase 6 is split by task now; Track B joins when its Phase 4–5 modules are merged.
+
+| Task | Owner | Notes |
+|---|---|---|
+| Imports (students, staff), academic-year rollover, report exports | A | `dataops` package, `V17`; Track B adds its own report types to `ExportService` (library loans, hostel occupancy, transport allocation…) |
+| Security: scan scripts (dependencies, secrets, SBOM), manual review notes, upload/rate-limit/production-guard checks | A | `scripts/security`, `docs/SECURITY_REVIEW.md` |
+| Runbooks: deploy, backup and restore rehearsal, release checklist, provider decisions | A | `scripts/backup`, `scripts/restore`, `docs/RUNBOOK.md`, `docs/PROVIDER_DECISIONS.md` |
+| JMeter load tests (`tests/jmeter`: plans, CSV fixtures, run instructions) | B | PLAN.md section 10; run only against a dedicated environment |
+| Playwright: Firefox/WebKit smoke runs; specs for Track B screens | B | Track A adds specs for its own Phase 4–6 screens |
+| Demo acceptance and the requirement matrix | Both | Each owner signs off their modules in `docs/IMPLEMENTATION_STATUS.md` |
+
+Phase 7 (React Native) starts after the web app is accepted.
 
 ## Cross-track contracts
 

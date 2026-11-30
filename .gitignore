@@ -35,3 +35,6 @@ release/
 # Local tool caches kept on the project drive
 .cache/
 *.tsbuildinfo
+
+# Generated release evidence (scan reports, backups checks); attach to the release, do not commit
+release-evidence/
