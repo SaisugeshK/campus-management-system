@@ -10,6 +10,14 @@ public interface ApprovalEffectHandler {
 
     String requestType();
 
+    /**
+     * True when requests of this type may only be created by the owning module (its subject must exist). Types
+     * that people raise from the generic request form, with the module reacting to the outcome, return false.
+     */
+    default boolean ownsCreation() {
+        return true;
+    }
+
     default void onSubmitted(ApprovalRequest request) {
     }
 

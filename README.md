@@ -75,6 +75,11 @@ with low attendance are recorded as not eligible) and a scheduled "End Semester 
 fee plan with dues, office payments and some overdue fees (`accounts`); an open merit scholarship with one application
 (`diya.sharma`); and an open registration window. Online payments use a labelled sandbox gateway.
 
+Phase 4 demo data: a published CSE circular students must acknowledge (`anita.rao`), public college news
+(`principal`), a circular waiting for `hod.cse` review (`meera.nair`), a verified and published certification
+(`anita.rao`) and an FDP waiting for verification (`vikram.singh`), and an approved industrial visit (`arjun.das`, with
+three students on it) and tech fest (`meera.nair`) on the events calendar.
+
 Captured emails (invitations, password resets, notifications) are visible to the admin under **Administration → Demo mailbox**.
 
 ## Build the single JAR
