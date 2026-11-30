@@ -3,7 +3,7 @@ import {
   Award, BadgeIndianRupee, CreditCard, FileCheck2, FileSpreadsheet, GraduationCap as Grad, Library, NotebookPen, Ticket,
   Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
   ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
-  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, FileUp, CalendarSync, FileDown, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
+  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, FileUp, CalendarSync, FileDown, Bus, DoorClosed, Trophy, BookMarked, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
   UserRound, UserRoundCheck, Users, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -33,6 +33,13 @@ export const NAV: NavSection[] = [
       { label: "Circulars & news", to: "/posts", icon: Megaphone },
       { label: "Events & trips", to: "/events", icon: PartyPopper },
       { label: "Achievements", to: "/achievements", icon: Medal },
+      // Phase 4 (Track B)
+      { label: "Rooms & resources", to: "/resources", icon: DoorClosed, perm: ["resources.book", "resources.manage"] },
+      { label: "Library", to: "/library", icon: BookMarked, perm: ["library.borrow", "library.manage"] },
+      { label: "Clubs & activities", to: "/activities", icon: Trophy, perm: ["activities.participate", "activities.manage"] },
+      { label: "My transport", to: "/transport/me", icon: Bus, perm: ["transport.view"] },
+      { label: "My trips", to: "/transport/driver", icon: Bus, perm: ["transport.drive"] },
+      { label: "Transport", to: "/transport", icon: Bus, perm: ["transport.manage"] },
     ],
   },
   {

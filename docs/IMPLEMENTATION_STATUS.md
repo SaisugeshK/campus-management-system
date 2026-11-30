@@ -163,12 +163,25 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 | Academic-year rollover: preview (new year, semesters, batch moves, warnings), runs once per year (recorded result returned again), promotion/graduation through the existing per-batch promotion, history kept | Done | `dataops/RolloverService` | `rolloverIsPreviewableIdempotentAndKeepsHistory`; Administration → Year rollover |
 | Report exports: queued and generated in the background, permission and department scope fixed at request time, private files, size cap, formula-injection-safe CSV | Done | `dataops/ExportService`, `Csv`, `FileService.storeGenerated` | `exportsRunInTheBackground…`, `csvCellsCannotRunAsSpreadsheetFormulas`; Reports & exports |
 
+## Phase 4 (Track B) — resource bookings, library, transport, activities
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| Bookable rooms, labs, halls, equipment; overlaps refused by a database exclusion constraint (pending bookings hold the slot); timetabled classes block room bookings; capacity and maximum length; RESOURCE_BOOKING approval where required | Done | `resources/*`, `V18` | `Phase4OperationsTest.resourceBookingsCannotOverlapAndNeedApproval`; Rooms & resources |
+| Library catalogue and copies, loans (one open loan per copy — constraint), limits and loan periods by policy, renewals (not when overdue or reserved), reservation queue with holds, overdue fines charged to students through fees | Done | `library/*`, `finance/ModuleCharges` | `libraryLoansHoldsRenewalsAndFines`; Library |
+| Transport: vehicles with document expiry reminders (never a roadworthiness claim), drivers, routes and stops, seat-limited allocations (route lock; one active allocation per person), route fee charged and cancelled when unpaid, driver trips, simulated positions labelled as simulated, maintenance log | Done | `transport/*` | `transportAllocationsRespectSeatsChargeFeesAndShowTrips`; Transport, My transport, My trips |
+| Clubs and membership, events with capacity and waitlist (cancellation promotes), attendance by the organiser, numbered participation certificates with public verification | Done | `activities/*` | `activitiesHaveWaitlistsAttendanceAndCertificates`; Clubs & activities |
+| Phase 4 (Track B) demo data | Done | `demo/OperationsSeed` | loaded by tests and the demo profile |
+
+Phase 4 (Track B) remaining scope: browser tests for the new screens; a real GPS tracker integration (needs hardware and
+a provider decision); transport fee per semester is charged once at allocation (renewal each semester is manual).
+
 ## Phases 4–7
 
 | Phase | Modules | Status |
 |---|---|---|
 | 4 | Track A: circulars, achievements, events/permissions | Done (see above) |
-| 4 | Track B: transport, activities, library, resource bookings | Not started (Track B owner) |
+| 4 | Track B: transport, activities, library, resource bookings | Done (see above) |
 | 5 | Track A: mentoring, certificates, research, placements, quality | Done (see above) |
 | 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Not started (Track B owner) |
 | 6 | Imports, rollover, exports (A) | Done (see above) |
@@ -193,3 +206,4 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 6 Track A) | 89 run, 0 failed, 0 skipped; frontend unit tests and build pass |
 | 2026-11-30 | `node scripts/security/run-scans.mjs` | npm audit 0 findings; secret scan clean; SBOM generated; Dependency-Check and ZAP not run (open items) |
 | 2026-11-30 | Backup + restore rehearsal (`scripts/backup`, `scripts/restore`) | PASS: `campus_dev` schema 16; `campus_test` schema 17 with 9/9 files verified |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track B, with `OperationsSeed`) | 93 run, 0 failed, 0 skipped |

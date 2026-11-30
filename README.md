@@ -86,6 +86,11 @@ publication (`anita.rao`) and one needing ethics clearance (`vikram.singh`); a c
 (`tanvi.joshi` has applied) and a draft placement drive (`placement`); an open mid-semester course-feedback survey and
 accreditation evidence (`quality`). Certificates can be checked without signing in at `/verify/<code>`.
 
+Phase 4 (operations) demo data: a main auditorium (needs approval — `meera.nair` has a pending request for
+`resources`), a CSE seminar hall and a projector; a small library catalogue where `tanvi.joshi` has the only copy of
+*Effective Java* and `aarav.kumar` is waiting for it (`library`); bus route R1 with `driver1`, riders `tanvi.joshi` and
+`aarav.kumar` and the route fee in their fees (`transport`); a Robotics club and an upcoming line-follower contest.
+
 Captured emails (invitations, password resets, notifications) are visible to the admin under **Administration → Demo mailbox**.
 
 ## Build the single JAR

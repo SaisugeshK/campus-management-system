@@ -27,6 +27,10 @@ import { ResearchPage, ResearchProjectPage } from "../features/research/Research
 import { DrivePage, PlacementsPage } from "../features/placements/PlacementPages";
 import { AccreditationPage, SurveyPage, SurveysPage } from "../features/quality/QualityPages";
 import { ExportsPage, ImportsPage, RolloverPage } from "../features/dataops/DataOpsPages";
+import { ResourcesPage } from "../features/resources/ResourcePages";
+import { LibraryPage } from "../features/library/LibraryPages";
+import { DriverPage, MyTransportPage, TransportAdminPage } from "../features/transport/TransportPages";
+import { ActivitiesPage, ActivityEventPage } from "../features/activities/ActivityPages";
 import { AssignmentPage, CoursePage, CoursesPage } from "../features/learning/LearningPages";
 import { MyRegistrationPage, RegistrationAdminPage } from "../features/registration/RegistrationPages";
 import { ExamDetailPage, ExamsPage, HallTicketsPage, MarkSheetPage, MarksPage, MyResultsPage, RevaluationsPage } from "../features/exams/ExamPages";
@@ -85,6 +89,14 @@ export const routes: RouteObject[] = [
   { path: "appointments/book", element: <BookAppointmentPage /> },
   { path: "appointments/calendar", element: <ManageCalendarPage /> },
   { path: "appointments/:id", element: <AppointmentDetailPage /> },
+  // Phase 4 (Track B)
+  { path: "resources", element: <ResourcesPage /> },
+  { path: "library", element: <LibraryPage /> },
+  { path: "transport", element: <TransportAdminPage /> },
+  { path: "transport/me", element: <MyTransportPage /> },
+  { path: "transport/driver", element: <DriverPage /> },
+  { path: "activities", element: <ActivitiesPage /> },
+  { path: "activities/:id", element: <ActivityEventPage /> },
   // Phase 6
   { path: "admin/imports", element: <ImportsPage /> },
   { path: "admin/rollover", element: <RolloverPage /> },

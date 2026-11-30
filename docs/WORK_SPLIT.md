@@ -29,6 +29,9 @@ by phase: modules that depend on each other stay with the same owner.
 
 ## Track B — Operations & finance
 
+**Update (2026-11-30):** the owner reassigned all remaining Track B work (Phases 4–6) to the Track A developer
+(Claude Code). Person B should not start these modules; coordinate with the owner before picking up any work.
+
 | Phase | Module | Backend package | Notes |
 |---|---|---|---|
 | 3 (done) | Fees (fee plans, installments, obligations, concessions, receipts, refunds, ledger) | `finance` | PLAN 6.7 — decimal amounts, immutable entries |
