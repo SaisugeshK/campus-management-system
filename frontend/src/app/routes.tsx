@@ -31,6 +31,12 @@ import { ResourcesPage } from "../features/resources/ResourcePages";
 import { LibraryPage } from "../features/library/LibraryPages";
 import { DriverPage, MyTransportPage, TransportAdminPage } from "../features/transport/TransportPages";
 import { ActivitiesPage, ActivityEventPage } from "../features/activities/ActivityPages";
+import { HostelAdminPage, MyHostelPage } from "../features/hostel/HostelPages";
+import { PayrollPage, PayslipsPage } from "../features/payroll/PayrollPages";
+import { AssetsPage, ProcurementPage, PurchaseRequestPage } from "../features/procurement/ProcurementPages";
+import { ClearancePage, DisciplinePage, GrievancesPage, HelpdeskPage, LostFoundPage, TicketPage } from "../features/services/ServicesPages";
+import { GatePassesPage, VisitorsPage } from "../features/visitors/VisitorPages";
+import { AlumniPage } from "../features/alumni/AlumniPages";
 import { AssignmentPage, CoursePage, CoursesPage } from "../features/learning/LearningPages";
 import { MyRegistrationPage, RegistrationAdminPage } from "../features/registration/RegistrationPages";
 import { ExamDetailPage, ExamsPage, HallTicketsPage, MarkSheetPage, MarksPage, MyResultsPage, RevaluationsPage } from "../features/exams/ExamPages";
@@ -89,6 +95,24 @@ export const routes: RouteObject[] = [
   { path: "appointments/book", element: <BookAppointmentPage /> },
   { path: "appointments/calendar", element: <ManageCalendarPage /> },
   { path: "appointments/:id", element: <AppointmentDetailPage /> },
+  // Phase 5 (Track B)
+  { path: "hostel", element: <HostelAdminPage /> },
+  { path: "hostel/me", element: <MyHostelPage /> },
+  { path: "payroll", element: <PayrollPage /> },
+  { path: "payslips", element: <PayslipsPage /> },
+  { path: "procurement", element: <ProcurementPage /> },
+  { path: "procurement/:id", element: <PurchaseRequestPage /> },
+  { path: "assets", element: <AssetsPage /> },
+  { path: "services/tickets", element: <HelpdeskPage /> },
+  { path: "services/tickets/:id", element: <TicketPage /> },
+  { path: "services/grievances", element: <GrievancesPage /> },
+  { path: "services/lost-found", element: <LostFoundPage /> },
+  { path: "services/discipline", element: <DisciplinePage /> },
+  { path: "services/discipline/me", element: <DisciplinePage /> },
+  { path: "services/clearance", element: <ClearancePage /> },
+  { path: "visitors", element: <VisitorsPage /> },
+  { path: "gate-passes", element: <GatePassesPage /> },
+  { path: "alumni", element: <AlumniPage /> },
   // Phase 4 (Track B)
   { path: "resources", element: <ResourcesPage /> },
   { path: "library", element: <LibraryPage /> },

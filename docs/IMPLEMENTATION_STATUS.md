@@ -176,6 +176,21 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 Phase 4 (Track B) remaining scope: browser tests for the new screens; a real GPS tracker integration (needs hardware and
 a provider decision); transport fee per semester is charged once at allocation (renewal each semester is manual).
 
+## Phase 5 (Track B) — hostel, payroll, procurement and assets, student services, visitors and gate passes, alumni
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| Hostel blocks and rooms; beds limited per room (room lock; one active allocation per student; block gender); hostel fee through fees, cancelled when unpaid at check-out; residents report problems, warden resolves | Done | `hostel/*`, `V19` | `Phase5OperationsTest.hostelBedsAreLimited…`; Hostel, My hostel |
+| Payroll: effective-dated salary structures, monthly runs with loss-of-pay from approved LOP leave, PAYROLL_RUN approval (principal) before payslips are visible, payment recorded; approved months locked | Done (rates need jurisdiction check) | `payroll/*` | `payrollRunsDeductLossOfPay…`; Payroll, My payslips |
+| Procurement: purchase requests through PURCHASE approval (thresholds), vendor quotes, one order per approved request within the approved amount, partial receipts (assets tagged, consumables to stock), vendor payment only after receipt and within order value; requester ≠ buyer ≠ payer | Done | `procurement/*` | `procurementSeparatesApprovalOrderReceiptAndPayment`; Purchasing, Assets & stock |
+| Help-desk tickets with staff-only notes; grievances with anonymity (handlers never see the submitter; audit does not name them); lost and found; disciplinary records (dedicated permission, views audited, students see their own); leaving clearance computed from library, fees, hostel and transport | Done | `services/*` | `ticketsGrievancesDisciplineAndClearanceRespectPrivacy`; Help desk, Grievances, Lost & found, Discipline, Clearance |
+| Visitors: pre-registration, walk-ins, check-in/out with host notification; hostel visits need the warden and visiting hours. Gate passes: HOD/warden approval, exit and return at the gate, late returns flagged | Done | `visitors/*` | `visitorsCheckInAndOutAndGatePassesNeedApproval`; Visitors, Gate passes |
+| Alumni: profiles from graduated students or added by the office, directory limited to consenting alumni (email only with contact consent), events with RSVP, mentoring requests (contacts shared only on acceptance) | Done | `alumni/*` | `alumniDirectoryRespectsConsent…`; Alumni |
+| Phase 5 (Track B) demo data | Done | `demo/OperationsServicesSeed` | loaded by tests and the demo profile |
+
+Phase 5 (Track B) remaining scope: browser tests for the new screens; statutory payroll reports (PF/ESI returns, Form 16)
+need jurisdiction rules from the owner; bank payment files.
+
 ## Phases 4–7
 
 | Phase | Modules | Status |
@@ -183,7 +198,7 @@ a provider decision); transport fee per semester is charged once at allocation (
 | 4 | Track A: circulars, achievements, events/permissions | Done (see above) |
 | 4 | Track B: transport, activities, library, resource bookings | Done (see above) |
 | 5 | Track A: mentoring, certificates, research, placements, quality | Done (see above) |
-| 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Not started (Track B owner) |
+| 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Done (see above) |
 | 6 | Imports, rollover, exports (A) | Done (see above) |
 | 6 | Security scans and review, runbooks, backup/restore rehearsal (A) | Done — `docs/SECURITY_REVIEW.md` (open items listed), `docs/RUNBOOK.md`, `docs/PROVIDER_DECISIONS.md`, `scripts/security`, `scripts/backup`, `scripts/restore`, `deploy/` |
 | 6 | JMeter, cross-browser Playwright (B); acceptance (both) | Not started — see `docs/WORK_SPLIT.md` |
@@ -207,3 +222,4 @@ a provider decision); transport fee per semester is charged once at allocation (
 | 2026-11-30 | `node scripts/security/run-scans.mjs` | npm audit 0 findings; secret scan clean; SBOM generated; Dependency-Check and ZAP not run (open items) |
 | 2026-11-30 | Backup + restore rehearsal (`scripts/backup`, `scripts/restore`) | PASS: `campus_dev` schema 16; `campus_test` schema 17 with 9/9 files verified |
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track B, with `OperationsSeed`) | 93 run, 0 failed, 0 skipped |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 5 Track B, with `OperationsServicesSeed`) | 99 run, 0 failed, 0 skipped |

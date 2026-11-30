@@ -55,4 +55,11 @@ or **Approval templates** — unless noted. Resolve each before its workflow goe
 | Library | Students 3 books for 14 days, staff 6 for 30; 2 renewals, none while overdue or reserved; fine 2 per overdue day, charged to students through fees (staff fines are recorded only); returned books are held 3 days for the next reader | Policy settings `library.*` |
 | Transport | One active allocation per person; seats = vehicle capacity; the route fee is charged per semester when allocated and cancelled if unpaid when the allocation ends; positions in the demo are simulated and labelled | Code rule |
 | Activities | Waitlisted students move up in registration order; attendance is recorded once, after the event starts; only students who attended get a certificate | Code rule |
+| Hostel | One room per student; the block's gender must match the student's recorded gender (mixed blocks take anyone); fee per semester charged on allocation | Code rule |
+| Payroll | Gross = basic + HRA + DA + other; loss of pay = gross × LOP days / days in month; PF on (basic + DA) after LOP; professional tax monthly; TDS a flat percentage per person. All rates are inputs to be verified for the institution's state and the employee's tax position | Salary structures |
+| Procurement | The person who raises a request cannot issue its order; the person who issues the order cannot record its payment; payment only after a goods receipt; an order cannot exceed the approved estimate | Code rule |
+| Grievances | Handled by holders of `grievances.manage` (principal by default); anonymous grievances hide the submitter from handlers and the audit summary | Code rule |
+| Gate passes | At most 12 hours (`gatepass.max_hours`); approved by the student's HOD or their hostel warden; exit allowed from 30 minutes before the planned time until the return deadline | Policy settings |
+| Hostel visitors | Visiting hours 16:00–19:00 by default (`hostel.visiting_from/to`); every visit to a resident needs the warden's approval | Policy settings |
+| Alumni | Listing, contact details and mentoring are each opt-in and can be withdrawn; contacts are exchanged only when the alumnus accepts a mentoring request | Code rule |
 
