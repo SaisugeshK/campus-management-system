@@ -62,6 +62,10 @@ public class AuthService {
     private final List<MeContributor> contributors;
     private final UserDetailsService userDetailsService;
 
+    /** Sign-in attempts allowed per client address in 15 minutes; raised only on dedicated load-test environments. */
+    @org.springframework.beans.factory.annotation.Value("${app.security.login-ip-limit:60}")
+    private int loginIpLimit = 60;
+
     public AuthService(AuthenticationManager authenticationManager, UserRepository users,
                        LoginEventRepository loginEvents, TokenService tokens, PasswordEncoder encoder,
                        NotificationService notifications, AuditService audit, CurrentUser currentUser,
@@ -89,7 +93,7 @@ public class AuthService {
     @Transactional(noRollbackFor = ApiException.class)
     public LoginOutcome login(String email, String password, String ip, String userAgent) {
         String normalized = User.normalizeEmail(email);
-        rateLimiter.hit("login-ip:" + ip, 60, Duration.ofMinutes(15));
+        rateLimiter.hit("login-ip:" + ip, loginIpLimit, Duration.ofMinutes(15));
         Instant since = Instant.now().minus(Duration.ofMinutes(props.security().loginWindowMinutes()));
         if (loginEvents.countRecentFailures(normalized, since) >= props.security().loginMaxFailures()) {
             recordLogin(null, normalized, false, "locked", ip, userAgent);
@@ -132,8 +136,9 @@ public class AuthService {
     }
 
     private void completeLogin(User user, String ip, String userAgent) {
-        user.setLastLoginAt(Instant.now());
-        users.save(user);
+        // A plain update without the optimistic version: two sign-ins to the same account at the same moment (two
+        // devices, or a shared office account) must not fail each other with a conflict.
+        jdbc.update("update users set last_login_at = now() where id = ?", user.getId());
         recordLogin(user.getId(), user.getEmail(), true, null, ip, userAgent);
         audit.recordAs(user.getId(), "auth.login", "User", user.getId(), "Signed in");
     }

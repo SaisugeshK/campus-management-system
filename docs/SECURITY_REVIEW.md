@@ -43,7 +43,8 @@ node scripts/security/run-scans.mjs --strict   # also exits 1 on a FAIL (use in 
 | CSV/formula injection | Export cells starting with = + - @ are prefixed with an apostrophe (`Csv.line`, tested) | Fixed in Phase 6 |
 | Uploads | Size limit, extension allow-list, content signature check, generated storage keys (no user path), files outside the web root, per-record read/attach policies | OK; malware scanning open (item 3) |
 | Payments | Signed webhook checked before deduplication, verified against the gateway record, idempotency keys, append-only ledger | OK (sandbox only) |
-| Rate limits | Login, OTP, password reset, public admission forms and status, **certificate verification (added)** | Fixed in Phase 6 |
+| Rate limits | Login, OTP, password reset, public admission forms and status, **certificate verification (added)**. The per-address sign-in limit can be raised for load tests (`app.security.login-ip-limit`); `ProductionSafetyGuard` refuses to start production with it raised | Fixed in Phase 6 |
+| Concurrent sign-in | Load tests found that two simultaneous sign-ins to one account failed with 409 (optimistic lock on the last-login time); fixed with a plain update and covered by `ConcurrentLoginTest` | Fixed in Phase 6 |
 | Client IP behind the proxy | Production now uses `server.forward-headers-strategy: native` and listens on 127.0.0.1, so rate limits and audit IPs see the real client instead of the proxy | Fixed in Phase 6 |
 | Personal data at rest | Import uploads deleted after commit or discard (**added**); exports are private files | Export retention open (item 4) |
 | Production configuration | `ProductionSafetyGuard` refuses demo seed, mock payments, captured mail, demo secrets, non-https URL; no demo accounts in production; first administrator through `APP_BOOTSTRAP_ADMIN_EMAIL` (**added**) | OK |

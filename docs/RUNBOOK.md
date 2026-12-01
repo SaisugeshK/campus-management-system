@@ -109,7 +109,8 @@ Rehearsal evidence so far:
 - [ ] `node scripts/security/run-scans.mjs --strict` run; `release-evidence/<date>/security/summary.md` attached; every
       NOT RUN check explained; no unresolved critical/high finding without a documented decision.
 - [ ] ZAP baseline against the staging URL (see `docs/SECURITY_REVIEW.md`).
-- [ ] Load test results for the documented environment (Track B: `tests/jmeter`).
+- [ ] Load test results for the documented environment (`tests/jmeter`, run against a dedicated database with
+      `--app.security.login-ip-limit` raised there only; production refuses a raised limit).
 - [ ] Restore rehearsal report from the last month.
 - [ ] Production configuration reviewed: no demo seed, mock payments, captured mail, demo secrets; HTTPS base URL.
 - [ ] Migration list and rollback note in the release notes.

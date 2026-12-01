@@ -4,7 +4,7 @@ Requirement → code → test matrix for [PLAN.md](../PLAN.md). Status values: *
 server-side permissions and tests), **Partial**, **Simulated** (demo adapter, clearly labelled), **Not started**.
 Updated at the end of each phase. Nothing here is claimed complete without a passing test.
 
-_Last updated: Phase 5 Track A complete (2026-11-30). Backend tests pass; see Test evidence._
+_Last updated: web application complete pending owner acceptance (2026-12-01). See `docs/ACCEPTANCE.md`._
 
 ## Phase 0 — foundation
 
@@ -201,7 +201,7 @@ need jurisdiction rules from the owner; bank payment files.
 | 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Done (see above) |
 | 6 | Imports, rollover, exports (A) | Done (see above) |
 | 6 | Security scans and review, runbooks, backup/restore rehearsal (A) | Done — `docs/SECURITY_REVIEW.md` (open items listed), `docs/RUNBOOK.md`, `docs/PROVIDER_DECISIONS.md`, `scripts/security`, `scripts/backup`, `scripts/restore`, `deploy/` |
-| 6 | JMeter, cross-browser Playwright (B); acceptance (both) | Not started — see `docs/WORK_SPLIT.md` |
+| 6 | JMeter load tests, cross-browser Playwright, acceptance document | Done — `tests/jmeter`, `frontend/tests/e2e/phase4to6.spec.ts`, `docs/ACCEPTANCE.md`; owner sign-off pending |
 | 7 | React Native mobile app | Deferred by owner until the web application is complete |
 
 ## Test evidence
@@ -223,3 +223,6 @@ need jurisdiction rules from the owner; bank payment files.
 | 2026-11-30 | Backup + restore rehearsal (`scripts/backup`, `scripts/restore`) | PASS: `campus_dev` schema 16; `campus_test` schema 17 with 9/9 files verified |
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track B, with `OperationsSeed`) | 93 run, 0 failed, 0 skipped |
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 5 Track B, with `OperationsServicesSeed`) | 99 run, 0 failed, 0 skipped |
+| 2026-12-01 | `cd backend && ./mvnw test` (all tracks, Phase 6 complete) | 100 run, 0 failed, 0 skipped |
+| 2026-12-01 | Playwright chromium + firefox + webkit + mobile against the packaged JAR | 53 passed, 5 skipped, 0 failed |
+| 2026-12-01 | JMeter, all 7 plans (mixed workload: 50 users, 300 s) | All PASS; mixed 0.00% errors, p95 ≤ 25 ms — details in `docs/ACCEPTANCE.md` |
