@@ -29,6 +29,9 @@ by phase: modules that depend on each other stay with the same owner.
 
 ## Track B — Operations & finance
 
+**Update (2026-11-30):** the owner reassigned all remaining Track B work (Phases 4–6) to the Track A developer
+(Claude Code). Person B should not start these modules; coordinate with the owner before picking up any work.
+
 | Phase | Module | Backend package | Notes |
 |---|---|---|---|
 | 3 (done) | Fees (fee plans, installments, obligations, concessions, receipts, refunds, ledger) | `finance` | PLAN 6.7 — decimal amounts, immutable entries |
@@ -54,8 +57,8 @@ Track A finished Phases 3–5 first, so Phase 6 is split by task now; Track B jo
 | Imports (students, staff), academic-year rollover, report exports | A | `dataops` package, `V17`; Track B adds its own report types to `ExportService` (library loans, hostel occupancy, transport allocation…) |
 | Security: scan scripts (dependencies, secrets, SBOM), manual review notes, upload/rate-limit/production-guard checks | A | `scripts/security`, `docs/SECURITY_REVIEW.md` |
 | Runbooks: deploy, backup and restore rehearsal, release checklist, provider decisions | A | `scripts/backup`, `scripts/restore`, `docs/RUNBOOK.md`, `docs/PROVIDER_DECISIONS.md` |
-| JMeter load tests (`tests/jmeter`: plans, CSV fixtures, run instructions) | B | PLAN.md section 10; run only against a dedicated environment |
-| Playwright: Firefox/WebKit smoke runs; specs for Track B screens | B | Track A adds specs for its own Phase 4–6 screens |
+| JMeter load tests (`tests/jmeter`: plans, CSV fixtures, run instructions) | A (reassigned) | Done; run only against a dedicated environment |
+| Playwright: Firefox/WebKit smoke runs; specs for Phase 4–6 screens | A (reassigned) | Done |
 | Demo acceptance and the requirement matrix | Both | Each owner signs off their modules in `docs/IMPLEMENTATION_STATUS.md` |
 
 Phase 7 (React Native) starts after the web app is accepted.

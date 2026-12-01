@@ -7,9 +7,9 @@ import java.util.Map;
 import java.util.UUID;
 
 /** Helpers for Phase 5 tests: isolated students (the database is shared between runs) and published results. */
-abstract class Phase5Support extends Phase3Support {
+public abstract class Phase5Support extends Phase3Support {
 
-    record NewStudent(UUID studentId, UUID userId) {
+    public record NewStudent(UUID studentId, UUID userId) {
     }
 
     /** An active student with a login, in the same program, batch and section as a demo student. */

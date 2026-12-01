@@ -35,6 +35,9 @@ public class ProductionSafetyGuard implements InitializingBean {
         String secret = props.payments().webhookSecret();
         if (secret == null || secret.isBlank() || secret.startsWith("demo")) problems.add("payment webhook secret is missing or a demo value");
         if (props.baseUrl() == null || !props.baseUrl().startsWith("https://")) problems.add("APP_BASE_URL must be https in production");
+        if (env.getProperty("app.security.login-ip-limit", Integer.class, 60) > 60) {
+            problems.add("app.security.login-ip-limit is raised (load-test setting); production keeps the default of 60");
+        }
         if (!problems.isEmpty()) {
             throw new IllegalStateException("Unsafe production configuration: " + String.join("; ", problems));
         }

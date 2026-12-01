@@ -30,7 +30,11 @@ test.describe("authentication @smoke", () => {
       await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
       await page.getByLabel("Email").fill(address);
       await page.getByRole("button", { name: "Send reset link" }).click();
-      await expect(page.locator(".alert-success")).toBeVisible();
+      // Either the generic confirmation, or (when several browsers run this from one address) the reset rate
+      // limit. Neither says whether the account exists.
+      const outcome = page.locator(".alert-success, [role=alert]").first();
+      await expect(outcome).toBeVisible();
+      await expect(outcome).not.toContainText(/not found|no account|does not exist|unknown/i);
     }
   });
 

@@ -38,3 +38,6 @@ release/
 
 # Generated release evidence (scan reports, backups checks); attach to the release, do not commit
 release-evidence/
+
+# Local tool installs (e.g. JMeter for load tests)
+.tools/

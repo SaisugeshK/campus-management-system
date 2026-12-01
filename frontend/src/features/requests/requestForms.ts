@@ -53,15 +53,6 @@ export const REQUEST_FORMS: Record<string, { label: string; amountLabel?: string
       { name: "description", label: "Notes", type: "textarea", span: 2 },
     ],
   },
-  PURCHASE: {
-    label: "Purchase request", amountLabel: "Estimated amount (INR)",
-    fields: [
-      { name: "items", label: "Items and quantities", type: "textarea", required: true, span: 2 },
-      { name: "preferredVendor", label: "Preferred vendor" },
-      { name: "neededBy", label: "Needed by", type: "date" },
-      { name: "justification", label: "Justification", type: "textarea", required: true, span: 2 },
-    ],
-  },
   REIMBURSEMENT: {
     label: "Reimbursement", amountLabel: "Amount claimed (INR)",
     fields: [
@@ -79,7 +70,7 @@ export const REQUEST_FORMS: Record<string, { label: string; amountLabel?: string
 export function requestTypeLabel(type: string): string {
   const known: Record<string, string> = {
     LEAVE: "Leave", LEAVE_STAFF: "Staff leave", STUDENT_LEAVE: "Student leave", RESOURCE_BOOKING: "Resource booking",
-    CIRCULAR: "Circular", ACHIEVEMENT: "Achievement", CURRICULUM: "Curriculum", REFUND: "Refund", PAYROLL_RUN: "Payroll run",
+    PURCHASE: "Purchase request", CIRCULAR: "Circular", ACHIEVEMENT: "Achievement", CURRICULUM: "Curriculum", REFUND: "Refund", PAYROLL_RUN: "Payroll run",
     ATTENDANCE_CORRECTION: "Attendance correction", SCHOLARSHIP: "Scholarship",
   };
   return REQUEST_FORMS[type]?.label ?? known[type] ?? type;

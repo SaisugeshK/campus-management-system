@@ -4,7 +4,7 @@ Requirement → code → test matrix for [PLAN.md](../PLAN.md). Status values: *
 server-side permissions and tests), **Partial**, **Simulated** (demo adapter, clearly labelled), **Not started**.
 Updated at the end of each phase. Nothing here is claimed complete without a passing test.
 
-_Last updated: Phase 5 Track A complete (2026-11-30). Backend tests pass; see Test evidence._
+_Last updated: web application complete pending owner acceptance (2026-12-01). See `docs/ACCEPTANCE.md`._
 
 ## Phase 0 — foundation
 
@@ -163,17 +163,45 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 | Academic-year rollover: preview (new year, semesters, batch moves, warnings), runs once per year (recorded result returned again), promotion/graduation through the existing per-batch promotion, history kept | Done | `dataops/RolloverService` | `rolloverIsPreviewableIdempotentAndKeepsHistory`; Administration → Year rollover |
 | Report exports: queued and generated in the background, permission and department scope fixed at request time, private files, size cap, formula-injection-safe CSV | Done | `dataops/ExportService`, `Csv`, `FileService.storeGenerated` | `exportsRunInTheBackground…`, `csvCellsCannotRunAsSpreadsheetFormulas`; Reports & exports |
 
+## Phase 4 (Track B) — resource bookings, library, transport, activities
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| Bookable rooms, labs, halls, equipment; overlaps refused by a database exclusion constraint (pending bookings hold the slot); timetabled classes block room bookings; capacity and maximum length; RESOURCE_BOOKING approval where required | Done | `resources/*`, `V18` | `Phase4OperationsTest.resourceBookingsCannotOverlapAndNeedApproval`; Rooms & resources |
+| Library catalogue and copies, loans (one open loan per copy — constraint), limits and loan periods by policy, renewals (not when overdue or reserved), reservation queue with holds, overdue fines charged to students through fees | Done | `library/*`, `finance/ModuleCharges` | `libraryLoansHoldsRenewalsAndFines`; Library |
+| Transport: vehicles with document expiry reminders (never a roadworthiness claim), drivers, routes and stops, seat-limited allocations (route lock; one active allocation per person), route fee charged and cancelled when unpaid, driver trips, simulated positions labelled as simulated, maintenance log | Done | `transport/*` | `transportAllocationsRespectSeatsChargeFeesAndShowTrips`; Transport, My transport, My trips |
+| Clubs and membership, events with capacity and waitlist (cancellation promotes), attendance by the organiser, numbered participation certificates with public verification | Done | `activities/*` | `activitiesHaveWaitlistsAttendanceAndCertificates`; Clubs & activities |
+| Phase 4 (Track B) demo data | Done | `demo/OperationsSeed` | loaded by tests and the demo profile |
+
+Phase 4 (Track B) remaining scope: browser tests for the new screens; a real GPS tracker integration (needs hardware and
+a provider decision); transport fee per semester is charged once at allocation (renewal each semester is manual).
+
+## Phase 5 (Track B) — hostel, payroll, procurement and assets, student services, visitors and gate passes, alumni
+
+| Requirement | Status | Code | Tests / UI |
+|---|---|---|---|
+| Hostel blocks and rooms; beds limited per room (room lock; one active allocation per student; block gender); hostel fee through fees, cancelled when unpaid at check-out; residents report problems, warden resolves | Done | `hostel/*`, `V19` | `Phase5OperationsTest.hostelBedsAreLimited…`; Hostel, My hostel |
+| Payroll: effective-dated salary structures, monthly runs with loss-of-pay from approved LOP leave, PAYROLL_RUN approval (principal) before payslips are visible, payment recorded; approved months locked | Done (rates need jurisdiction check) | `payroll/*` | `payrollRunsDeductLossOfPay…`; Payroll, My payslips |
+| Procurement: purchase requests through PURCHASE approval (thresholds), vendor quotes, one order per approved request within the approved amount, partial receipts (assets tagged, consumables to stock), vendor payment only after receipt and within order value; requester ≠ buyer ≠ payer | Done | `procurement/*` | `procurementSeparatesApprovalOrderReceiptAndPayment`; Purchasing, Assets & stock |
+| Help-desk tickets with staff-only notes; grievances with anonymity (handlers never see the submitter; audit does not name them); lost and found; disciplinary records (dedicated permission, views audited, students see their own); leaving clearance computed from library, fees, hostel and transport | Done | `services/*` | `ticketsGrievancesDisciplineAndClearanceRespectPrivacy`; Help desk, Grievances, Lost & found, Discipline, Clearance |
+| Visitors: pre-registration, walk-ins, check-in/out with host notification; hostel visits need the warden and visiting hours. Gate passes: HOD/warden approval, exit and return at the gate, late returns flagged | Done | `visitors/*` | `visitorsCheckInAndOutAndGatePassesNeedApproval`; Visitors, Gate passes |
+| Alumni: profiles from graduated students or added by the office, directory limited to consenting alumni (email only with contact consent), events with RSVP, mentoring requests (contacts shared only on acceptance) | Done | `alumni/*` | `alumniDirectoryRespectsConsent…`; Alumni |
+| Phase 5 (Track B) demo data | Done | `demo/OperationsServicesSeed` | loaded by tests and the demo profile |
+
+Phase 5 (Track B) remaining scope: browser tests for the new screens; statutory payroll reports (PF/ESI returns, Form 16)
+need jurisdiction rules from the owner; bank payment files.
+
 ## Phases 4–7
 
 | Phase | Modules | Status |
 |---|---|---|
 | 4 | Track A: circulars, achievements, events/permissions | Done (see above) |
-| 4 | Track B: transport, activities, library, resource bookings | Not started (Track B owner) |
+| 4 | Track B: transport, activities, library, resource bookings | Done (see above) |
 | 5 | Track A: mentoring, certificates, research, placements, quality | Done (see above) |
-| 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Not started (Track B owner) |
+| 5 | Track B: hostel, payroll, procurement/assets, student services, visitors, alumni | Done (see above) |
 | 6 | Imports, rollover, exports (A) | Done (see above) |
 | 6 | Security scans and review, runbooks, backup/restore rehearsal (A) | Done — `docs/SECURITY_REVIEW.md` (open items listed), `docs/RUNBOOK.md`, `docs/PROVIDER_DECISIONS.md`, `scripts/security`, `scripts/backup`, `scripts/restore`, `deploy/` |
-| 6 | JMeter, cross-browser Playwright (B); acceptance (both) | Not started — see `docs/WORK_SPLIT.md` |
+| 6 | JMeter load tests, cross-browser Playwright, acceptance document | Done — `tests/jmeter`, `frontend/tests/e2e/phase4to6.spec.ts`, `docs/ACCEPTANCE.md`; owner sign-off pending |
 | 7 | React Native mobile app | Deferred by owner until the web application is complete |
 
 ## Test evidence
@@ -193,3 +221,8 @@ a department-wide mentoring view in the frontend (the API supports `departmentId
 | 2026-11-30 | `cd backend && ./mvnw test` (Phase 6 Track A) | 89 run, 0 failed, 0 skipped; frontend unit tests and build pass |
 | 2026-11-30 | `node scripts/security/run-scans.mjs` | npm audit 0 findings; secret scan clean; SBOM generated; Dependency-Check and ZAP not run (open items) |
 | 2026-11-30 | Backup + restore rehearsal (`scripts/backup`, `scripts/restore`) | PASS: `campus_dev` schema 16; `campus_test` schema 17 with 9/9 files verified |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 4 Track B, with `OperationsSeed`) | 93 run, 0 failed, 0 skipped |
+| 2026-11-30 | `cd backend && ./mvnw test` (Phase 5 Track B, with `OperationsServicesSeed`) | 99 run, 0 failed, 0 skipped |
+| 2026-12-01 | `cd backend && ./mvnw test` (all tracks, Phase 6 complete) | 100 run, 0 failed, 0 skipped |
+| 2026-12-01 | Playwright chromium + firefox + webkit + mobile against the packaged JAR | 53 passed, 5 skipped, 0 failed |
+| 2026-12-01 | JMeter, all 7 plans (mixed workload: 50 users, 300 s) | All PASS; mixed 0.00% errors, p95 ≤ 25 ms — details in `docs/ACCEPTANCE.md` |

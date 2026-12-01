@@ -3,7 +3,7 @@ import {
   Award, BadgeIndianRupee, CreditCard, FileCheck2, FileSpreadsheet, GraduationCap as Grad, Library, NotebookPen, Ticket,
   Activity, BookOpen, Bell, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange,
   ClipboardCheck, ClipboardList, DoorOpen, FileClock, FileSearch, FileStack, GitBranch, GraduationCap, Inbox,
-  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, FileUp, CalendarSync, FileDown, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
+  LayoutDashboard, Layers, ListChecks, Mail, Megaphone, Medal, PartyPopper, HeartHandshake, FileBadge, FlaskConical, Handshake, MessageSquareText, Stamp, FileUp, CalendarSync, FileDown, Bus, DoorClosed, Trophy, BookMarked, BedDouble, Wallet, ShoppingCart, Package, LifeBuoy, ShieldAlert, Search as SearchIcon, Gavel, BadgeCheck, IdCard, DoorOpen as GateIcon, GraduationCap as AlumniIcon, Repeat2, School, ScrollText, Settings2, ShieldCheck, Sparkles, UserCog,
   UserRound, UserRoundCheck, Users, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -33,6 +33,27 @@ export const NAV: NavSection[] = [
       { label: "Circulars & news", to: "/posts", icon: Megaphone },
       { label: "Events & trips", to: "/events", icon: PartyPopper },
       { label: "Achievements", to: "/achievements", icon: Medal },
+      // Phase 4 (Track B)
+      { label: "Rooms & resources", to: "/resources", icon: DoorClosed, perm: ["resources.book", "resources.manage"] },
+      { label: "Library", to: "/library", icon: BookMarked, perm: ["library.borrow", "library.manage"] },
+      { label: "Clubs & activities", to: "/activities", icon: Trophy, perm: ["activities.participate", "activities.manage"] },
+      { label: "My transport", to: "/transport/me", icon: Bus, perm: ["transport.view"] },
+      { label: "My trips", to: "/transport/driver", icon: Bus, perm: ["transport.drive"] },
+      { label: "Transport", to: "/transport", icon: Bus, perm: ["transport.manage"] },
+      // Phase 5 (Track B)
+      { label: "Help desk", to: "/services/tickets", icon: LifeBuoy },
+      { label: "Grievances", to: "/services/grievances", icon: ShieldAlert },
+      { label: "Lost & found", to: "/services/lost-found", icon: SearchIcon },
+      { label: "Gate passes", to: "/gate-passes", icon: GateIcon, link: "studentId" },
+      { label: "Gate passes", to: "/gate-passes", icon: GateIcon, perm: ["gatepass.approve", "visitors.manage"] },
+      { label: "Visitors", to: "/visitors", icon: IdCard, link: "staffId" },
+      { label: "Visitors", to: "/visitors", icon: IdCard, perm: ["visitors.manage", "hostel.manage"] },
+      { label: "My hostel", to: "/hostel/me", icon: BedDouble, link: "studentId" },
+      { label: "Clearance", to: "/services/clearance", icon: BadgeCheck, link: "studentId" },
+      { label: "My record (discipline)", to: "/services/discipline/me", icon: Gavel, link: "studentId" },
+      { label: "My payslips", to: "/payslips", icon: Wallet, link: "staffId" },
+      { label: "Purchasing", to: "/procurement", icon: ShoppingCart, perm: ["procurement.request", "procurement.manage", "expenses.manage"] },
+      { label: "Alumni", to: "/alumni", icon: AlumniIcon },
     ],
   },
   {
@@ -116,6 +137,12 @@ export const NAV: NavSection[] = [
       { label: "Approval templates", to: "/admin/workflows", icon: Workflow, perm: ["approvals.templates"] },
       { label: "Policy settings", to: "/admin/settings", icon: Settings2, perm: ["settings.manage"] },
       { label: "Audit log", to: "/admin/audit", icon: FileSearch, perm: ["audit.view"] },
+      // Phase 5 (Track B)
+      { label: "Hostel", to: "/hostel", icon: BedDouble, perm: ["hostel.manage"] },
+      { label: "Payroll", to: "/payroll", icon: Wallet, perm: ["payroll.view", "payroll.manage"] },
+      { label: "Assets & stock", to: "/assets", icon: Package, perm: ["assets.manage"] },
+      { label: "Discipline", to: "/services/discipline", icon: Gavel, perm: ["discipline.manage"] },
+      { label: "Clearances", to: "/services/clearance", icon: BadgeCheck, perm: ["tickets.manage", "students.manage"] },
       // Phase 6
       { label: "Reports & exports", to: "/exports", icon: FileDown, perm: ["reports.export"] },
       { label: "Imports", to: "/admin/imports", icon: FileUp, perm: ["staff.manage", "admissions.enroll"] },
