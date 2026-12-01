@@ -28,6 +28,15 @@ class Phase2ManagementTest extends IntegrationTestBase {
     // ------------------------------------------------------------------ staff / HR
 
     @Test
+    void studentAndStaffDirectoriesListWithoutAnExplicitSort() throws Exception {
+        UUID admin = user("admin");
+        JsonNode students = body(getAs(admin, "/api/v1/students").andExpect(status().isOk()));
+        assertThat(students.get("items").size()).isPositive();
+        JsonNode staff = body(getAs(admin, "/api/v1/staff").andExpect(status().isOk()));
+        assertThat(staff.get("items").size()).isPositive();
+    }
+
+    @Test
     void staffLifecycleFromOnboardingThroughTransferToExit() throws Exception {
         UUID hr = user("hr");
         String email = "new.faculty." + uniq() + "@college.example";

@@ -18,7 +18,7 @@ public final class Paging {
     public static Pageable of(Integer page, Integer size, String sort, Set<String> allowedSorts, Sort defaultSort) {
         int p = page == null || page < 0 ? 0 : page;
         int s = size == null || size <= 0 ? 20 : Math.min(size, MAX_SIZE);
-        Sort order = defaultSort;
+        Sort order = defaultSort == null ? Sort.unsorted() : defaultSort;
         if (sort != null && !sort.isBlank()) {
             String[] parts = sort.split(",");
             String prop = parts[0].trim();

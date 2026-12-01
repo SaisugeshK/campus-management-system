@@ -120,7 +120,7 @@ public class StudentService {
                   and (cast(:batch as uuid) is null or s.batch_id = :batch)
                   and (cast(:section as uuid) is null or s.section_id = :section)
                   and (cast(:status as varchar) is null or s.status = :status)
-                  and """ + scope;
+                  and """ + " " + scope;
         Long total = jdbc.queryForObject("select count(*) " + where, p, Long.class);
         List<StudentSummary> items = jdbc.query("select s.*, pr.code as program_code, b.name as batch_name, sec.name as section_name "
                 + where + " order by s.roll_no limit :limit offset :offset", p, (rs, i) -> new StudentSummary(
