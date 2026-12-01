@@ -3,6 +3,7 @@ package com.college.alumni;
 import com.college.alumni.AlumniService.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,9 +27,10 @@ public class AlumniController {
         this.service = service;
     }
 
+    /** The signed-in graduate's profile, or 204 when the user is not (yet) an alumnus. */
     @GetMapping("/me")
-    public Profile mine() {
-        return service.mine();
+    public ResponseEntity<Profile> mine() {
+        return service.isAlumnus() ? ResponseEntity.ok(service.mine()) : ResponseEntity.noContent().build();
     }
 
     @PutMapping("/me")

@@ -250,7 +250,7 @@ class Phase5OperationsTest extends Phase5Support {
         JsonNode listed = dir.findParents("id").stream().filter(n -> n.get("id").asString().equals(profile.get("id").asString())).findFirst().orElseThrow();
         assertThat(listed.get("email").isNull()).isTrue();
         assertThat(body(getAs(current.userId(), "/api/v1/alumni/directory")).toString()).doesNotContain(emailOf(quiet.userId()));
-        getAs(current.userId(), "/api/v1/alumni/me").andExpect(status().isNotFound());
+        getAs(current.userId(), "/api/v1/alumni/me").andExpect(status().isNoContent());
 
         JsonNode req = body(postAs(current.userId(), "/api/v1/alumni/mentoring", Map.of("profileId", profile.get("id").asString(), "message", "Advice on interviews"))
                 .andExpect(status().isCreated()));

@@ -225,14 +225,17 @@ function SubstituteDialog({ coverage, defaultNotes, onClose, onDone }: { coverag
 
 export function CoverageBoardPage() {
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"coverage" | "leave">("coverage");
+  const { can } = useAuth();
+  // Leave approvers without coverage.manage (HR, principal) see only the leave list; planning cover is the department's job.
+  const plansCover = can("coverage.manage");
+  const [tab, setTab] = useState<"coverage" | "leave">(plansCover ? "coverage" : "leave");
   const [from, setFrom] = useState(todayIso());
   const open = useQuery({ queryKey: ["coverage-open", from], queryFn: () => get<(Coverage & { leaveRequestId?: string })[]>("/api/v1/coverage", { from, to: addDays(from, 14) }), enabled: tab === "coverage" });
   const leave = useQuery({ queryKey: ["leave-search"], queryFn: () => get<LeaveSummary[]>("/api/v1/leave", { from: addDays(todayIso(), -30), to: addDays(todayIso(), 60) }), enabled: tab === "leave" });
   return (
     <>
       <PageHeader title="Leave & coverage" description="Department leave and classes that still need a substitute." />
-      <Tabs value={tab} onChange={setTab} tabs={[{ id: "coverage", label: "Classes needing cover" }, { id: "leave", label: "Leave requests" }]} />
+      {plansCover && <Tabs value={tab} onChange={setTab} tabs={[{ id: "coverage", label: "Classes needing cover" }, { id: "leave", label: "Leave requests" }]} />}
       {tab === "coverage" ? (
         <Card title={<input type="date" className="input" aria-label="From date" value={from} onChange={(e) => setFrom(e.target.value)} />} bodyless>
           <DataTable rows={open.data} loading={open.isLoading} error={open.error} rowKey={(r) => r.id}

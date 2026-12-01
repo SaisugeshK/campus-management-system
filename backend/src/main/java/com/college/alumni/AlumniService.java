@@ -82,6 +82,15 @@ public class AlumniService {
 
     // ================================================================== profiles
 
+    /** True when the signed-in user has an alumni profile or a graduated student record. */
+    public boolean isAlumnus() {
+        Boolean yes = jdbc.queryForObject("""
+                select exists (select 1 from alumni_profiles where user_id = ?)
+                    or exists (select 1 from students where user_id = ? and status = 'GRADUATED')
+                """, Boolean.class, currentUser.get().userId(), currentUser.get().userId());
+        return Boolean.TRUE.equals(yes);
+    }
+
     /** The signed-in graduate's profile; created from their student record on first visit. */
     public Profile mine() {
         AuthContext ctx = currentUser.get();

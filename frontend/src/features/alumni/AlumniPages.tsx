@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError, get, post, put } from "../../api/client";
+import { get, post, put } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { DataTable } from "../../components/DataTable";
 import { FormDialog } from "../../components/FormDialog";
@@ -22,7 +22,7 @@ export function AlumniPage() {
   const [editing, setEditing] = useState(false);
   const [creating, setCreating] = useState(false);
   const [adding, setAdding] = useState(false);
-  const me = useQuery({ queryKey: ["alumni-me"], queryFn: () => get<Profile>("/api/v1/alumni/me"), retry: false });
+  const me = useQuery({ queryKey: ["alumni-me"], queryFn: () => get<Profile | undefined>("/api/v1/alumni/me").then((p) => p ?? null), retry: false });
   const isAlumnus = !!me.data;
   const dir = useQuery({ queryKey: ["alumni-dir", q], queryFn: () => get<Profile[]>("/api/v1/alumni/directory", { q: q || undefined }), enabled: tab === "directory" });
   const events = useQuery({ queryKey: ["alumni-events"], queryFn: () => get<Event[]>("/api/v1/alumni/events"), enabled: tab === "events" });
@@ -31,7 +31,7 @@ export function AlumniPage() {
   const tabs: { id: typeof tab; label: string }[] = [{ id: "directory", label: "Directory" }, { id: "events", label: "Events" }, { id: "mentoring", label: "Mentoring" }];
   if (isAlumnus) tabs.push({ id: "profile", label: "My profile" });
   // Current students (not graduates) can ask alumni for mentoring.
-  const student = !!account?.links?.studentId && me.error instanceof ApiError && me.error.status === 404;
+  const student = !!account?.links?.studentId && me.data === null;
   return (
     <>
       <PageHeader title="Alumni" description="Stay in touch: the directory lists only alumni who chose to be listed, and shows contact details only with their consent."

@@ -69,6 +69,7 @@ the same machine). Results are valid for this machine and the synthetic demo dat
 | Backend integration tests | `cd backend && ./mvnw test` | 100 run, 0 failed, 0 skipped |
 | Frontend checks | `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` | Pass |
 | Browser tests (packaged JAR) | `npx playwright test --project=chromium --project=firefox --project=webkit --project=mobile` | 53 passed, 5 skipped (date-dependent), 0 failed |
+| Page sweep, every role (packaged JAR) | `E2E_SWEEP=1 npx playwright test sweep --project=chromium --workers=4` | 23 accounts (one per role), 2,164 page visits: 0 server errors, 0 script errors, 0 errors on menu pages; 566 direct visits outside a role's menu correctly refused (2026-12-01) |
 | Load: mixed workload (acceptance) | `node tests/jmeter/run.mjs mixed-workload --users 50 --duration 300` | 6,704 requests, 0.00% errors; p95 reads ≤ 18 ms, writes ≤ 25 ms — PASS |
 | Load: read workload | 50 users, 120 s | 2,576 requests, 0% errors, p95 ≤ 20 ms — PASS |
 | Load: authentication | 20 users, 60 s | 542 requests, 0% errors, sign-in p95 81 ms — PASS |
